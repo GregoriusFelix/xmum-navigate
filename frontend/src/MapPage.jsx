@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { BedDouble, Briefcase, Building2, Footprints, Layers, LocateFixed, Navigation, RotateCcw, Users, Utensils } from 'lucide-react';
+import { BedDouble, Briefcase, Building2, Footprints, Layers, LocateFixed, Navigation, RotateCcw, ScanLine, Users, Utensils } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
+import ARGuide, { requestCompass } from './ARGuide.jsx';
 import MapSearch from './MapSearch.jsx';
 import { adminToken, api, destinationDetail, insideCampus } from './api.js';
 import { ViewToggle } from './FeaturePages.jsx';
@@ -31,7 +32,9 @@ export default function MapPage({ campus }) {
   const [routeError, setRouteError] = useState('');
   const [expanded, setExpanded] = useState(true);
   const [layersOpen, setLayersOpen] = useState(false);
+  const [arOpen, setArOpen] = useState(false);
   const map = useRef(null);
+  const openAr = async () => { await requestCompass(); setArOpen(true); };
 
   useEffect(() => {
     if (!navigator.geolocation) { setGps({ status: 'unavailable' }); return; }
@@ -115,6 +118,7 @@ export default function MapPage({ campus }) {
                       <div><strong>{route.distance}<small> m</small></strong><span>{mode === 'shortest' ? 'Distance' : `+${route.extra} m vs shortest`}</span></div>
                       <span className="walking-label"><Footprints size={16} aria-hidden="true" /> {testStart ? 'Test start' : 'Your location'}</span>
                     </div>
+                    <button className="button primary ar-launch" onClick={openAr}><ScanLine size={18} aria-hidden="true" />AR guide</button>
                     {selected.kind === 'office' && <p className="route-office">{selected.place.name}, Floor {selected.floor}. <a href={`/offices?office=${encodeURIComponent(selected.id)}`}>See floor plan and directions</a></p>}
                   </>}
                 </div>
@@ -131,5 +135,6 @@ export default function MapPage({ campus }) {
         </CampusMap>
       </div>
     </div>
+    {arOpen && selected && <ARGuide route={route} position={start} destination={selected} onClose={() => setArOpen(false)} />}
   </section>;
 }

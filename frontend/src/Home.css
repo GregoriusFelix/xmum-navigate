@@ -457,3 +457,26 @@ select { appearance: none; display: block; width: 100%; min-height: 56px; paddin
   .map-page .map-disclaimer { position: absolute; left: 12px; right: 12px; bottom: 4px; font-size: 10px; padding: 2px 4px; }
 }
 .hide-small-pins .campus-marker:not(.is-selected):has(.is-small) { display: none; }
+
+/* AR guide: a full-screen camera view with a route arrow on the ground ahead. Panels sit over live video in both themes. */
+.ar-launch { width: 100%; margin-top: var(--space-md); }
+.ar-view { --ar-glass: oklch(0.2 0.035 263 / 0.72); --ar-edge: oklch(1 0 0 / 0.16); --ar-ink: oklch(1 0 0); position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--ar-ink); background: radial-gradient(circle at 50% 70% in oklch, oklch(0.36 0.06 262), oklch(0.16 0.03 263)); }
+.ar-view::backdrop { background: oklch(0.16 0.03 263); }
+.ar-camera { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ar-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; gap: var(--space-sm); padding: max(var(--space-md), env(safe-area-inset-top, 0px)) max(var(--space-md), env(safe-area-inset-right, 0px)) 0 max(var(--space-md), env(safe-area-inset-left, 0px)); }
+.ar-panel { background: var(--ar-glass); border: 1px solid var(--ar-edge); border-radius: var(--radius-lg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ar-instruction { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); }
+.ar-instruction svg { flex-shrink: 0; color: oklch(0.82 0.17 150); }
+.ar-instruction strong { display: block; font: 600 var(--text-lead)/1.3 var(--font-display); letter-spacing: -.01em; }
+.ar-instruction span { display: block; margin-top: 2px; font-size: var(--text-sm); color: oklch(1 0 0 / 0.78); font-variant-numeric: tabular-nums; }
+.ar-close { flex-shrink: 0; width: 52px; height: 52px; display: grid; place-items: center; padding: 0; color: var(--ar-ink); background: var(--ar-glass); border: 1px solid var(--ar-edge); border-radius: var(--radius-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ar-close svg { stroke-width: 2.25; }
+.ar-tag { position: absolute; z-index: 1; top: 34%; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-md); background: var(--color-accent); color: oklch(1 0 0); font-size: var(--text-sm); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+.ar-tag span { font-size: var(--text-xs); opacity: .85; }
+.ar-tag::after { content: ''; position: absolute; top: 100%; width: 2px; height: 48px; background: linear-gradient(in oklch, var(--color-accent), oklch(0.579 0.198 29 / 0)); }
+.ar-floor { position: absolute; z-index: 1; left: 50%; bottom: 22%; width: min(44vw, 200px); aspect-ratio: 3 / 4; transform: translateX(-50%); perspective: 600px; pointer-events: none; }
+.ar-arrow { width: 100%; height: 100%; transform-origin: 50% 60%; fill: var(--map-route); stroke: oklch(1 0 0); stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 6px 10px oklch(0 0 0 / 0.35)); will-change: transform; }
+.ar-bottom { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; gap: var(--space-sm); padding: 0 max(var(--space-md), env(safe-area-inset-right, 0px)) max(var(--space-lg), env(safe-area-inset-bottom, 0px)) max(var(--space-md), env(safe-area-inset-left, 0px)); }
+.ar-note { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); }
+.ar-note svg { flex-shrink: 0; }
+.ar-bottom .button { width: 100%; min-height: 56px; background: var(--color-white); color: var(--color-primary); }
