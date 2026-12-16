@@ -17,7 +17,8 @@
 .indoor-label, .indoor-service, .indoor-pill { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
 .indoor-label { width: max(40px, calc(var(--w) * var(--ppm) * 1px - 8px)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--color-muted); font: 500 12px/1.25 var(--font-body); text-align: center; pointer-events: none; }
 .indoor-label.is-selected { color: var(--color-ink); font-weight: 700; }
-.labels-hidden .indoor-label { display: none; }
+.labels-hidden .indoor-label, .labels-tight .indoor-label.is-narrow:not(.is-selected) { display: none; }
+.indoor-label.is-clipped:not(.is-selected) { visibility: hidden; }
 .indoor-service { width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-muted); box-shadow: 0 0 0 1px var(--color-rule); font: 700 10px/1 var(--font-body); pointer-events: none; }
 .indoor-service svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -95,7 +96,8 @@
 [data-indoor='toilet'] { --cat: oklch(0.55 0.17 300); }
 [data-indoor='connector'] { --cat: oklch(0.60 0.15 55); }
 [data-indoor='facility'] { --cat: oklch(0.58 0.19 27); }
-:root[data-theme='dark'] [data-indoor] { --cat: oklch(from var(--cat) 0.78 c h); }
+/* Dark mode lifts the same hues so they stay readable on the darker sheet. */
+:root[data-theme='dark'] :is(.indoor-tile-icon, .indoor-row-icon) { color: oklch(from var(--cat) 0.8 c h); background: oklch(from var(--cat) l c h / .26); }
 .indoor-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .indoor-tiles button { min-height: 84px; display: grid; justify-items: center; align-content: start; gap: 8px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent; color: var(--color-ink); font: 500 12px/1.25 var(--font-body); text-align: center; }
 .indoor-tiles button:hover { background: var(--color-paper-2); }

@@ -9,17 +9,29 @@ const SERVICE_ICONS = {
   stairs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-5h5v-5h6V5"/></svg>',
   toilet: '<span>WC</span>',
 };
+// A label that would be cut off is hidden until the plan is zoomed in far enough to fit it.
+const ruler = document.createElement('canvas').getContext('2d');
+function hideClipped(element) {
+  for (const label of element.querySelectorAll('.indoor-label')) {
+    label.classList.remove('is-clipped');
+    if (!label.clientWidth) continue;
+    ruler.font = getComputedStyle(label).font;
+    const widest = Math.max(...label.textContent.split(' ').map(word => ruler.measureText(word).width));
+    if (widest > label.clientWidth || label.scrollHeight > label.clientHeight + 1) label.classList.add('is-clipped');
+  }
+}
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Space the panels cover, so fitted views keep the route clear of them.
 function padding(element) {
   const box = element.getBoundingClientRect();
-  const sheet = element.parentElement.querySelector('.indoor-sheet')?.getBoundingClientRect();
-  const top = element.parentElement.querySelector('.indoor-top')?.getBoundingClientRect();
+  const page = element.closest('.indoor-page') || element.parentElement;
+  const sheet = page.querySelector('.indoor-sheet')?.getBoundingClientRect();
+  const top = page.querySelector('.indoor-top')?.getBoundingClientRect();
   const side = sheet && window.matchMedia('(min-width: 1000px)').matches;
   return {
     paddingTopLeft: [side ? sheet.right - box.left + 24 : 24, (top ? top.bottom - box.top : 0) + 24],
-    paddingBottomRight: [72, side || !sheet ? 24 : Math.max(24, box.bottom - sheet.top + 24)],
+    paddingBottomRight: [side ? 88 : page.querySelector('.indoor-pill.is-connector') ? 112 : 72, side || !sheet ? 24 : Math.max(24, box.bottom - sheet.top + 24)],
   };
 }
 
@@ -42,12 +54,16 @@ export default function IndoorMap({ building, floor, route, startId, roomId, foc
         const ppm = 2 ** map.getZoom();
         element.current.style.setProperty('--ppm', ppm);
         element.current.classList.toggle('labels-hidden', ppm < 3.5);
+        element.current.classList.toggle('labels-tight', ppm < 7);
+        hideClipped(element.current);
       };
-      map.on('zoomend', scale);
+      map.on('zoomend moveend', scale);
       observer = new ResizeObserver(() => map.invalidateSize());
       observer.observe(element.current);
       setStatus('ready');
       scale();
+      // Label widths are measured in the web font, so measure again once it has loaded.
+      document.fonts?.ready.then(() => { if (!cancelled) hideClipped(element.current); });
     }).catch(() => { if (!cancelled) setStatus('error'); });
     return () => { cancelled = true; observer?.disconnect(); mapRef.current?.remove(); mapRef.current = null; };
   }, []);
@@ -68,11 +84,12 @@ export default function IndoorMap({ building, floor, route, startId, roomId, foc
       const centre = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
       const html = service
         ? `<span class="indoor-service is-${room.kind}" title="${escape(room.name)}">${SERVICE_ICONS[room.kind]}</span>`
-        : `<span class="indoor-label${room.id === roomId ? ' is-selected' : ''}" style="--w:${Math.max(...xs) - Math.min(...xs)}">${escape(room.name)}</span>`;
+        : `<span class="indoor-label${room.id === roomId ? ' is-selected' : ''}${Math.max(...xs) - Math.min(...xs) < 9 ? ' is-narrow' : ''}" style="--w:${Math.max(...xs) - Math.min(...xs)}">${escape(room.name)}</span>`;
       L.marker(ll(centre), { interactive: false, keyboard: false, icon: L.divIcon({ className: 'indoor-label-anchor', html, iconSize: [0, 0] }) }).addTo(group);
     }
     group.addTo(map);
     layers.current.floor = group;
+    hideClipped(element.current);
   }, [building, floor, roomId, status]);
 
   // The route on this floor: a dotted line, where it starts and ends, and where it changes floor.
@@ -115,7 +132,6 @@ export default function IndoorMap({ building, floor, route, startId, roomId, foc
     const bounds = [ll([Math.min(...xs) - 3, Math.max(...ys) + 3]), ll([Math.max(...xs) + 3, Math.min(...ys) - 3])];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     map.fitBounds(bounds, { ...padding(element.current), maxZoom: 4, animate: !reduce });
-    map.setMaxBounds(window.L.latLngBounds([ll([-w * 0.6, h * 1.6]), ll([w * 1.6, -h * 0.6])]));
   }, [building, floor, JSON.stringify(focus), status]);
 
   return <div className="indoor-stage">

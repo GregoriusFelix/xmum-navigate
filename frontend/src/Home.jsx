@@ -3,7 +3,8 @@ import { Building2, Check, ChevronRight, Compass, Copy, Footprints, Moon, Sun, U
 import HomeHero from './HomeHero.jsx';
 import MapPage from './MapPage.jsx';
 import AdminPage from './AdminPage.jsx';
-import { CanteensPage, OfficesPage, ProfilePage, VenuesPage } from './FeaturePages.jsx';
+import { CanteensPage, ProfilePage, VenuesPage } from './FeaturePages.jsx';
+import IndoorPage from './IndoorPage.jsx';
 import Welcome, { Splash } from './Welcome.jsx';
 import BottomNavigation from './BottomNavigation.jsx';
 import SCurve from './SCurve.jsx';
@@ -17,7 +18,7 @@ const MODULES = [
 ];
 const PAGES = {
   '/map': ['Campus map', MapPage],
-  '/offices': ['Office lookup', OfficesPage],
+  '/offices': ['Indoor map', IndoorPage],
   '/venues': ['Venue finder', VenuesPage],
   '/canteens': ['Canteen directory', CanteensPage],
   '/admin': ['Admin', AdminPage],
@@ -30,7 +31,7 @@ export default function Home() {
   // The map is the first screen; the introduction page lives at /about.
   const pathname = ['', '/home'].includes(path) ? '/map' : path;
   const homePage = pathname === '/about';
-  const mapPage = pathname === '/map';
+  const mapPage = ['/map', '/offices'].includes(pathname);
   const [pageTitle, Page] = PAGES[pathname] || [homePage ? 'About' : 'Page not found'];
   // Light by default; dark only when the visitor picks it.
   const [theme, setTheme] = useState(() => sessionStorage.getItem('xmum-theme') || 'light');
