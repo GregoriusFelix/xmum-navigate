@@ -1,56 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { CircleCheck, Smartphone, X } from 'lucide-react';
+import { bearing, compassWord, cumulative, distance, pointAt, progress, turns, turnWord, wrap } from './geo.js';
 
-const R = 6371000;
 const rad = d => d * Math.PI / 180;
 const deg = r => r * 180 / Math.PI;
-const wrap = a => ((a % 360) + 540) % 360 - 180; // -180..180
-
-function distance([lat1, lng1], [lat2, lng2]) {
-  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lng2 - lng1) / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(a));
-}
-function bearing([lat1, lng1], [lat2, lng2]) {
-  const y = Math.sin(rad(lng2 - lng1)) * Math.cos(rad(lat2));
-  const x = Math.cos(rad(lat1)) * Math.sin(rad(lat2)) - Math.sin(rad(lat1)) * Math.cos(rad(lat2)) * Math.cos(rad(lng2 - lng1));
-  return (deg(Math.atan2(y, x)) + 360) % 360;
-}
-
-// Where the user is along the route: the nearest point on any segment, in metres from the start.
-function progress(at, points, cum) {
-  const kx = Math.cos(rad(at[0])) * R * Math.PI / 180, ky = R * Math.PI / 180;
-  let best = { off: Infinity, along: 0 };
-  for (let i = 0; i < points.length - 1; i++) {
-    const [ax, ay] = [(points[i][1] - at[1]) * kx, (points[i][0] - at[0]) * ky];
-    const [bx, by] = [(points[i + 1][1] - at[1]) * kx, (points[i + 1][0] - at[0]) * ky];
-    const len2 = (bx - ax) ** 2 + (by - ay) ** 2;
-    const t = len2 ? Math.min(1, Math.max(0, -(ax * (bx - ax) + ay * (by - ay)) / len2)) : 0;
-    const off = Math.hypot(ax + t * (bx - ax), ay + t * (by - ay));
-    if (off < best.off) best = { off, along: cum[i] + t * (cum[i + 1] - cum[i]) };
-  }
-  return best;
-}
-function pointAt(d, points, cum) {
-  const total = cum[cum.length - 1];
-  d = Math.min(total, Math.max(0, d));
-  let i = 0;
-  while (i < cum.length - 2 && cum[i + 1] < d) i++;
-  const span = cum[i + 1] - cum[i];
-  const t = span ? (d - cum[i]) / span : 0;
-  return [points[i][0] + t * (points[i + 1][0] - points[i][0]), points[i][1] + t * (points[i + 1][1] - points[i][1])];
-}
-
-// OpenStreetMap paths have many tiny bends, so a turn is judged over 8 m either side of each vertex.
-function nextTurn(along, points, cum) {
-  for (let k = 1; k < points.length - 1; k++) {
-    if (cum[k] <= along + 2) continue;
-    const delta = wrap(bearing(points[k], pointAt(cum[k] + 8, points, cum)) - bearing(pointAt(cum[k] - 8, points, cum), points[k]));
-    if (Math.abs(delta) >= 40) return { in: cum[k] - along, delta };
-  }
-  return null;
-}
-const turnName = delta => `${Math.abs(delta) > 120 ? 'Sharp ' : ''}${delta < 0 ? 'left' : 'right'}`;
-const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+// The AR card shows only the next turn ahead of the user.
+const nextTurn = (along, points, cum) => turns(points, cum).find(t => t.along > along + 2);
 const ARRIVED_M = 15;
 const OFF_ROUTE_M = 25;
 const FOV = 60; // Rough horizontal field of view of a phone's main camera held upright.
@@ -120,12 +75,12 @@ export default function ARGuide({ route, position, destination, onClose }) {
   }, []);
 
   const points = path?.points || [];
-  const cum = points.reduce((list, p, i) => [...list, i ? list[i - 1] + distance(points[i - 1], p) : 0], []);
+  const cum = cumulative(points);
   const total = cum[cum.length - 1] || 0;
   const here = position && points.length > 1 ? progress(position, points, cum) : null;
   const remaining = here ? Math.max(0, total - here.along) : null;
   // Routes end at the path node by the building, which can sit well off the building's centre point.
-  const building = destination.place?.coords;
+  const building = destination.coords || destination.place?.coords;
   const arrived = here && (remaining < ARRIVED_M || distance(position, points[points.length - 1]) < ARRIVED_M || (building && distance(position, building) < 25));
   // Aim 12 m ahead on the route, so the arrow also leads back to the path from off it.
   const ahead = here && pointAt(here.along + 12, points, cum);
@@ -140,9 +95,12 @@ export default function ARGuide({ route, position, destination, onClose }) {
   else if (!here) instruction = 'Loading the route…';
   else if (arrived) instruction = `You have arrived at ${destination.name}.`;
   else if (here.off > OFF_ROUTE_M) instruction = 'You are off the path. Follow the arrow back to it.';
-  else if (turn && turn.in < remaining - ARRIVED_M) instruction = turn.in < 10 ? `Turn ${turnName(turn.delta).toLowerCase()} now` : `Turn ${turnName(turn.delta).toLowerCase()} in ${Math.round(turn.in / 5) * 5} m`;
+  else if (turn && turn.along - here.along < remaining - ARRIVED_M) {
+    const away = turn.along - here.along;
+    instruction = away < 10 ? `${turnWord(turn.delta)} now` : `${turnWord(turn.delta)} in ${Math.round(away / 5) * 5} m`;
+  }
   else instruction = `Continue straight for ${Math.round(remaining)} m`;
-  if (compass === 'off' && here && !arrived) instruction += `. Head ${COMPASS[Math.round(aim / 45) % 8]}.`;
+  if (compass === 'off' && here && !arrived) instruction += `. Head ${compassWord(aim)}.`;
 
   // Sensor events arrive faster than React should render, so the arrow is turned on each frame.
   useEffect(() => {

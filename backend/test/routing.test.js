@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { astar, buildGraph, dijkstra, findRoute, insidePolygon, nodeCoords } from '../src/routing.js'
+import { astar, buildGraph, destinationGoals, dijkstra, findRoute, insidePolygon, nodeCoords, routeToNearestGoal } from '../src/routing.js'
 import { recommendVenues } from '../src/venues.js'
 
 const load = () => JSON.parse(readFileSync(new URL('../data/campus.sample.json', import.meta.url), 'utf8'))
@@ -57,4 +57,26 @@ test('venue ranking returns three venues and drops ones that are too small to th
   assert.equal(results.length, 3)
   assert.equal(results[0].venue.name, 'Sample Main Hall')
   assert.ok(results[0].score > results[1].score)
+})
+
+test('a building with entrances routes to its nearest door and ends at that door', () => {
+  const data = load()
+  const place = data.places.find(p => p.id === 'a')
+  const coords = nodeCoords(data)
+  // Test-only doors: one on the building's own path node, one on the node farthest from the start.
+  const far = [...coords.entries()].sort((x, y) => Math.hypot(y[1][0] - START[0], y[1][1] - START[1]) - Math.hypot(x[1][0] - START[0], x[1][1] - START[1]))[0][1]
+  place.entrances = [{ id: 'a-far', name: 'Far door', coords: far }, { id: 'a-near', name: 'Near door', coords: coords.get(place.node) }]
+  const goals = destinationGoals(data, 'a')
+  assert.equal(goals.length, 2)
+  const best = routeToNearestGoal(data, { start: START }, goals)
+  assert.deepEqual(best.goal.end, coords.get(place.node))
+  assert.deepEqual(best.route.points.at(-1), coords.get(place.node))
+  // Asking for one door routes there even when another is closer.
+  const farOnly = routeToNearestGoal(data, { start: START }, destinationGoals(data, 'a-far'))
+  assert.deepEqual(farOnly.route.points.at(-1), far)
+  assert.ok(farOnly.route.distance >= best.route.distance)
+  // Offices inside the building use the same doors; a building without entrances keeps its node.
+  const office = data.offices.find(o => o.placeId === 'a')
+  if (office) assert.equal(destinationGoals(data, office.id).length, 2)
+  assert.deepEqual(destinationGoals(data, 'b'), [{ node: data.places.find(p => p.id === 'b').node }])
 })

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { BedDouble, Briefcase, Building2, Footprints, Layers, LocateFixed, Navigation, RotateCcw, ScanLine, Users, Utensils } from 'lucide-react';
+import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, ScanLine, Users, Utensils } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
 import ARGuide, { requestCompass } from './ARGuide.jsx';
 import MapSearch from './MapSearch.jsx';
 import { adminToken, api, destinationDetail, insideCampus } from './api.js';
 import { ViewToggle } from './FeaturePages.jsx';
+import { directions, metres } from './geo.js';
+import Tour, { tourSeen } from './Tour.jsx';
 
 const MODES = [['shortest', 'Shortest'], ['scenic', 'Scenic'], ['combined', 'Scenic stop']];
 const CATEGORIES = [['place', 'Buildings', Building2], ['residence', 'Residences', BedDouble], ['office', 'Offices', Briefcase], ['venue', 'Venues', Users], ['stall', 'Food', Utensils]];
+const STEP_ICONS = { start: ArrowUp, left: CornerUpLeft, right: CornerUpRight, arrive: Flag };
 const LOCATION_MESSAGES = {
   locating: 'Finding your location…',
   denied: 'Routing needs your location. Allow location for this site in your browser settings (the icon beside the address), then reload the page.',
@@ -33,8 +36,19 @@ export default function MapPage({ campus }) {
   const [expanded, setExpanded] = useState(true);
   const [layersOpen, setLayersOpen] = useState(false);
   const [arOpen, setArOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const map = useRef(null);
   const openAr = async () => { await requestCompass(); setArOpen(true); };
+
+  // First visit: the tour starts once the map has drawn its building pins, so it can point at them.
+  useEffect(() => {
+    if (tourSeen()) return;
+    const began = Date.now();
+    const timer = setInterval(() => {
+      if (document.querySelector('.map-pin') || Date.now() - began > 8000) { clearInterval(timer); setTourOpen(true); }
+    }, 300);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!navigator.geolocation) { setGps({ status: 'unavailable' }); return; }
@@ -74,14 +88,15 @@ export default function MapPage({ campus }) {
   const message = picking ? 'Tap the map where the test route should start.' : locationMessage || routeError || (!route && 'Finding your route…');
   const spot = campus.spots.find(item => item.id === spotId);
   const label = CATEGORIES.find(([kind]) => kind === category)[1];
+  const steps = route && selected ? directions(route.points, campus.places, selected.name) : [];
+  const browse = kind => { setCategory(kind); setDestination(null); };
+  const categoryButtons = CATEGORIES.map(([kind, name, Icon]) => <button key={kind} data-kind={kind} aria-pressed={!selected && category === kind} onClick={() => browse(kind)}><span className="category-icon"><Icon size={18} strokeWidth={1.75} aria-hidden="true" /></span>{name}</button>);
 
   return <section className="map-section map-page" aria-label="Campus route planner">
     <h1 className="visually-hidden">XMUM campus map</h1>
     <div className="map-workspace">
-      <MapSearch destinations={campus.destinations} selected={selected} onSelect={setDestination} onClear={() => setDestination(null)} />
-      <div className="map-chips" role="group" aria-label="Browse by type">
-        {CATEGORIES.map(([kind, name, Icon]) => <button key={kind} aria-pressed={!selected && category === kind} onClick={() => { setCategory(kind); setDestination(null); }}><Icon size={18} strokeWidth={1.75} aria-hidden="true" />{name}</button>)}
-      </div>
+      <MapSearch destinations={campus.destinations} selected={selected} position={start} onSelect={setDestination} onClear={() => setDestination(null)} />
+      <div className="map-chips" role="group" aria-label="Browse by type">{categoryButtons}</div>
       <div className="map-layers">
         <button className="icon-button" aria-label="Outdoor or indoor map" aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}><Layers size={20} aria-hidden="true" /></button>
         {layersOpen && <ViewToggle officeId={selected?.kind === 'office' ? selected.id : undefined} />}
@@ -98,6 +113,7 @@ export default function MapPage({ campus }) {
               <div>{selected ? <><Footprints size={18} aria-hidden="true" /><strong>{selected.name}</strong></> : <h2 className="explore-title">Explore XMUM</h2>}</div>
               <div>
                 {adminToken() && <button className="reset-button" aria-pressed={picking} onClick={() => setPicking(!picking)}><LocateFixed size={14} aria-hidden="true" /> Test start</button>}
+                {!selected && <button className="reset-button" onClick={() => setTourOpen(true)}><CircleHelp size={14} aria-hidden="true" /> App tour</button>}
                 {(selected || testStart) && <button className="reset-button" onClick={() => { setDestination(null); setTestStart(null); setPicking(false); }}><RotateCcw size={14} aria-hidden="true" /> Close</button>}
               </div>
             </div>
@@ -122,8 +138,18 @@ export default function MapPage({ campus }) {
                     {selected.kind === 'office' && <p className="route-office">{selected.place.name}, Floor {selected.floor}. <a href={`/offices?office=${encodeURIComponent(selected.id)}`}>See floor plan and directions</a></p>}
                   </>}
                 </div>
+                {!message && steps.length > 0 && <details className="route-steps">
+                  <summary>Directions <small>{steps.length - 1} steps</small></summary>
+                  <ol>{steps.map((step, i) => {
+                    const Icon = STEP_ICONS[step.kind];
+                    return <li key={i}><button onClick={() => map.current?.setView(step.point, 18)}>
+                      <Icon size={18} strokeWidth={2} aria-hidden="true" /><span>{step.text}</span>{step.kind !== 'arrive' && <small>{metres(step.metres)}</small>}
+                    </button></li>;
+                  })}</ol>
+                </details>}
               </> : <>
                 {locationMessage && <p className="explore-note" role="status">{locationMessage}</p>}
+                <div className="category-grid" role="group" aria-label="Browse by type">{categoryButtons}</div>
                 <p className="explore-label">{label}</p>
                 <div className="explore-cards">
                   {campus.destinations.filter(item => item.kind === category).map(item => <button key={item.id} onClick={() => setDestination(item)}>
@@ -135,6 +161,7 @@ export default function MapPage({ campus }) {
         </CampusMap>
       </div>
     </div>
+    {tourOpen && <Tour onClose={() => setTourOpen(false)} />}
     {arOpen && selected && <ARGuide route={route} position={start} destination={selected} onClose={() => setArOpen(false)} />}
   </section>;
 }

@@ -4,7 +4,7 @@ import { Compass, Info, Minus, Plus } from 'lucide-react';
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>';
 
 let leafletPromise;
-function loadLeaflet() {
+export function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   if (!leafletPromise) leafletPromise = new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -105,7 +105,10 @@ export default function CampusMap({ campus, selected, route, position, testStart
     }
     if (position) layers.current.position = L.marker(position, { interactive: false, keyboard: false, icon: dot('you-dot', '', [22, 22]) }).addTo(map);
     if (testStart) layers.current.testStart = L.marker(testStart, { interactive: false, keyboard: false, icon: dot('sample-start', '<span>S</span><strong>Test start</strong>', [120, 36]) }).addTo(map);
-  }, [route, position?.join(), testStart?.join(), status]);
+    // The chosen building's doors, so users can see which side the route ends on.
+    const doors = selected?.place?.entrances || [];
+    if (doors.length) layers.current.doors = L.layerGroup(doors.map(door => L.marker(door.coords, { interactive: false, keyboard: false, icon: dot('door-dot', '', [14, 14]) }))).addTo(map);
+  }, [route, position?.join(), testStart?.join(), selected?.place?.id, status]);
 
   useEffect(() => { if (route && mapRef.current) fit(route.points); }, [route]);
   // Dorm pins crowd together when zoomed out, so they appear from zoom 17 (a selected one always shows).

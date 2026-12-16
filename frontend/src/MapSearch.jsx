@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { CornerUpRight, X } from 'lucide-react';
 import { destinationDetail } from './api.js';
+import { distance, metres } from './geo.js';
 
-export default function MapSearch({ destinations, selected, onSelect, onClear }) {
+// Rows show the straight-line distance from the user, and the turn arrow marks that a tap starts walking directions.
+export default function MapSearch({ destinations, selected, position, onSelect, onClear }) {
   const [query, setQuery] = useState(selected?.name || '');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -39,6 +41,10 @@ export default function MapSearch({ destinations, selected, onSelect, onClear })
     <ul id="map-search-results" className="suggestions" role="listbox" aria-label="Destinations" hidden={!open}>
       {matches.length ? matches.map((item, i) => <li key={item.id} id={`map-result-${i}`} role="option" aria-selected={active === i} onPointerDown={e => e.preventDefault()} onClick={() => choose(item)}>
         <span>{item.name}<small>{destinationDetail(item)}</small></span>
+        <span className="suggestion-go">
+          {position && <small>{metres(distance(position, item.coords || item.place.coords))}</small>}
+          <CornerUpRight size={18} strokeWidth={2} aria-hidden="true" />
+        </span>
       </li>) : <li role="option" aria-selected="false" aria-disabled="true">No destinations found. Try a building or office name.</li>}
     </ul>
   </div>;

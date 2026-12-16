@@ -3,8 +3,9 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
 import { data, save, saveUsers, users } from './store.js'
-import { findRoute, insidePolygon } from './routing.js'
+import { destinationGoals, findRoute, insidePolygon, routeToNearestGoal } from './routing.js'
 import { recommendVenues } from './venues.js'
+import { indoorRoute } from './indoor.js'
 
 dotenv.config()
 
@@ -122,31 +123,38 @@ function remember(user, destinationId, mode) {
 const isPoint = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
 
 // A destination is a building, or an office, venue or stall inside one.
-function goalNode(id) {
-  const item = [...data.places, ...data.offices, ...data.venues, ...data.stalls].find(entry => entry.id === id)
-  const place = item && (item.node ? item : data.places.find(p => p.id === item.placeId))
-  return place?.node
-}
-
 app.post('/api/route', (req, res) => {
   const { start, destinationId, mode = 'shortest', spotId, algorithm, manualStart } = req.body
-  const goal = goalNode(destinationId)
-  if (!isPoint(start) || !goal || !['shortest', 'scenic', 'combined'].includes(mode)) return fail(res, 400, 'bad_request', 'Send start, destinationId and mode.')
+  const goals = destinationGoals(data, destinationId)
+  if (!isPoint(start) || !goals.length || !['shortest', 'scenic', 'combined'].includes(mode)) return fail(res, 400, 'bad_request', 'Send start, destinationId and mode.')
   if (algorithm && !['astar', 'dijkstra', 'both'].includes(algorithm)) return fail(res, 400, 'bad_request', 'Unknown algorithm.')
   // Only the admin test option may route from a hand-picked start.
   if (manualStart && !isAdmin(req)) return fail(res, 401, 'unauthorized', 'Log in as admin first.')
   if (!manualStart && !insidePolygon(start, data.boundary)) return fail(res, 422, 'off_campus', 'Routing works only on campus')
 
-  const request = { start, goalNode: goal, mode, spotId }
+  const request = { start, mode, spotId }
   if (algorithm === 'both') {
-    const [astar, dijkstra] = ['astar', 'dijkstra'].map(name => findRoute(data, { ...request, algorithm: name }))
-    if (!astar) return fail(res, 404, 'no_route', 'No open route reaches this destination.')
+    // A* picks the entrance; Dijkstra then runs to the same one so the benchmark compares like with like.
+    const best = routeToNearestGoal(data, { ...request, algorithm: 'astar' }, goals)
+    if (!best) return fail(res, 404, 'no_route', 'No open route reaches this destination.')
+    const astar = best.route
+    const dijkstra = findRoute(data, { ...request, goalNode: best.goal.node, end: best.goal.end, algorithm: 'dijkstra' })
     return res.json({ ...astar, benchmark: { astar: { ms: astar.ms, visited: astar.visited }, dijkstra: { ms: dijkstra.ms, visited: dijkstra.visited }, sameDistance: astar.distance === dijkstra.distance } })
   }
-  const route = findRoute(data, { ...request, algorithm: algorithm || data.settings.algorithm })
+  const route = routeToNearestGoal(data, { ...request, algorithm: algorithm || data.settings.algorithm }, goals)?.route
   if (!route) return fail(res, 404, 'no_route', 'No open route reaches this destination.')
   const user = currentUser(req)
   if (user) remember(user, destinationId, mode)
+  res.json(route)
+})
+
+// Indoor routes run on a building's floor plan graph, from an entrance or lift to a room.
+app.post('/api/indoor/route', (req, res) => {
+  const { placeId, from, to } = req.body
+  const building = (data.indoor || []).find(b => b.placeId === placeId)
+  if (!building || typeof from !== 'string' || typeof to !== 'string') return fail(res, 400, 'bad_request', 'Send placeId, from and to.')
+  const route = indoorRoute(building, from, to)
+  if (!route) return fail(res, 404, 'no_route', 'No indoor route reaches this room.')
   res.json(route)
 })
 

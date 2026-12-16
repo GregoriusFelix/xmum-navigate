@@ -132,9 +132,34 @@ export function buildGraph(data, coords, scenic = false) {
   return graph
 }
 
+// Where a route may end. A place can list entrances ({ id, name, coords }); the route then ends at a door
+// instead of the building's own path node. An entrance id targets that door only.
+export function destinationGoals(data, id) {
+  const coords = nodeCoords(data)
+  const door = entrance => ({ node: nearestNode(coords, entrance.coords), end: entrance.coords })
+  for (const place of data.places) {
+    const entrance = place.entrances?.find(e => e.id === id)
+    if (entrance) return [door(entrance)]
+  }
+  const item = [...data.places, ...data.offices, ...data.venues, ...data.stalls].find(entry => entry.id === id)
+  const place = item && (item.node ? item : data.places.find(p => p.id === item.placeId))
+  if (!place) return []
+  return place.entrances?.length ? place.entrances.map(door) : [{ node: place.node }]
+}
+
+// Routes to every goal and keeps the shortest walk, so a building with several doors uses the nearest one.
+export function routeToNearestGoal(data, request, goals) {
+  let best = null
+  for (const goal of goals) {
+    const route = findRoute(data, { ...request, goalNode: goal.node, end: goal.end })
+    if (route && (!best || route.distance < best.route.distance)) best = { route, goal }
+  }
+  return best
+}
+
 // mode: shortest | scenic | combined (start -> scenic spot -> destination).
 // Returns null when no open route exists.
-export function findRoute(data, { start, goalNode, mode = 'shortest', spotId, algorithm = data.settings.algorithm }) {
+export function findRoute(data, { start, goalNode, end, mode = 'shortest', spotId, algorithm = data.settings.algorithm }) {
   const coords = nodeCoords(data)
   const lengthGraph = buildGraph(data, coords)
   const startNode = nearestNode(coords, start)
@@ -156,9 +181,11 @@ export function findRoute(data, { start, goalNode, mode = 'shortest', spotId, al
   const edges = legs.flatMap(leg => leg.edges)
   // The walk from the user's position onto the nearest path junction counts too, so the line starts at the user.
   const lead = Math.round(haversine(start, coords.get(startNode)))
-  const distance = lead + edges.reduce((sum, edge) => sum + edge.length, 0)
-  const shortest = mode === 'shortest' ? distance : lead + run(lengthGraph, startNode, goalNode).edges.reduce((sum, edge) => sum + edge.length, 0)
-  const points = [start, coords.get(startNode), ...edges.flatMap(edge => edge.line.slice(1))]
+  // Likewise the last steps from the path junction to the entrance door.
+  const tail = end ? Math.round(haversine(coords.get(goalNode), end)) : 0
+  const distance = lead + tail + edges.reduce((sum, edge) => sum + edge.length, 0)
+  const shortest = mode === 'shortest' ? distance : lead + tail + run(lengthGraph, startNode, goalNode).edges.reduce((sum, edge) => sum + edge.length, 0)
+  const points = [start, coords.get(startNode), ...edges.flatMap(edge => edge.line.slice(1)), ...(end ? [end] : [])]
   return {
     points,
     distance,

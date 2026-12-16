@@ -35,10 +35,13 @@ export function withDestinations(data) {
   const offices = inPlace(data.offices, 'office')
   const venues = inPlace(data.venues, 'venue')
   const stalls = inPlace(data.stalls, 'stall')
-  return { ...data, offices, venues, stalls, destinations: [...places, ...offices, ...venues, ...stalls] }
+  // Each listed door is its own search result, e.g. "A3 Library (North entrance)".
+  const entrances = data.places.flatMap(place => (place.entrances || []).map(door => ({ ...door, name: `${place.name} (${door.name})`, kind: 'entrance', place })))
+  return { ...data, offices, venues, stalls, destinations: [...places, ...entrances, ...offices, ...venues, ...stalls] }
 }
 
 export function destinationDetail(item) {
+  if (item.kind === 'entrance') return `Entrance of ${item.place.name}`
   if (item.kind === 'office') return `${item.place.name}, Floor ${item.floor}`
   if (item.kind === 'venue') return `Venue in ${item.place.name}`
   if (item.kind === 'stall') return `Stall in ${item.place.name}`
