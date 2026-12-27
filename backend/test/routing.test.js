@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { astar, buildGraph, destinationGoals, dijkstra, findRoute, insidePolygon, nodeCoords, routeToNearestGoal } from '../src/routing.js'
+import { astar, buildGraph, destinationGoals, dijkstra, findRoute, insidePolygon, nodeCoords, routeToNearestGoal, WALK_SPEED_MS } from '../src/routing.js'
 import { recommendVenues } from '../src/venues.js'
 
 const load = () => JSON.parse(readFileSync(new URL('../data/campus.sample.json', import.meta.url), 'utf8'))
@@ -29,7 +29,7 @@ test('scenic and combined routes are never shorter than the shortest route', () 
     const combined = findRoute(data, { start: START, goalNode: place.node, mode: 'combined', spotId: 'k1' })
     assert.equal(shortest.extra, 0)
     assert.ok(scenic.extra >= 0 && combined.extra >= 0)
-    assert.equal(scenic.minutes, Math.max(1, Math.round(scenic.distance / 60)))
+    assert.equal(scenic.minutes, Math.max(1, Math.round(scenic.distance / WALK_SPEED_MS / 60)))
   }
 })
 

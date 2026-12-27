@@ -1,0 +1,122 @@
+[
+ {
+  "id": "R01",
+  "name": "LY5 -> A3",
+  "from": "N056",
+  "to": "N178"
+ },
+ {
+  "id": "R02",
+  "name": "Guard House -> A3",
+  "from": "N294",
+  "to": "N168"
+ },
+ {
+  "id": "R03",
+  "name": "LY3 -> A3",
+  "from": "N298",
+  "to": "N178"
+ },
+ {
+  "id": "R04",
+  "name": "Music Island -> B1",
+  "from": "N246",
+  "to": "N150"
+ },
+ {
+  "id": "R05",
+  "name": "B1 -> A1",
+  "from": "N150",
+  "to": "N190"
+ },
+ {
+  "id": "R06",
+  "name": "A5 -> Guard House",
+  "from": "N163",
+  "to": "N294"
+ },
+ {
+  "id": "R07",
+  "name": "Watch Tower -> LY3",
+  "from": "N284",
+  "to": "N298"
+ },
+ {
+  "id": "R08",
+  "name": "D6 -> LY6",
+  "from": "N090",
+  "to": "N018"
+ },
+ {
+  "id": "R09",
+  "name": "LY9 -> D1",
+  "from": "N061",
+  "to": "N103"
+ },
+ {
+  "id": "R10",
+  "name": "B1 -> LY3",
+  "from": "N150",
+  "to": "N298"
+ },
+ {
+  "id": "R11",
+  "name": "B1 -> D6",
+  "from": "N150",
+  "to": "N091"
+ },
+ {
+  "id": "R12",
+  "name": "Music Island -> A3",
+  "from": "N247",
+  "to": "N178"
+ },
+ {
+  "id": "R13",
+  "name": "B1 -> Watch Tower",
+  "from": "N150",
+  "to": "N284"
+ },
+ {
+  "id": "R14",
+  "name": "A1 -> LY9",
+  "from": "N190",
+  "to": "N061"
+ },
+ {
+  "id": "R15",
+  "name": "Hotel -> Guard House",
+  "from": "N202",
+  "to": "N294"
+ },
+ {
+  "id": "R16",
+  "name": "Hotel -> LY3",
+  "from": "N202",
+  "to": "N298"
+ },
+ {
+  "id": "R17",
+  "name": "Hotel -> D3",
+  "from": "N202",
+  "to": "N099"
+ },
+ {
+  "id": "R18",
+  "name": "D5 -> A5",
+  "from": "N069",
+  "to": "N163"
+ },
+ {
+  "id": "R19",
+  "name": "LY4 -> A5",
+  "from": "N045",
+  "to": "N163"
+ },
+ {
+  "id": "R20",
+  "name": "Guard House -> Tan Kah Kee",
+  "from": "N294",
+  "to": "N212"
+ }
+]

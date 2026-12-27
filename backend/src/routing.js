@@ -1,5 +1,5 @@
 const EARTH_RADIUS_M = 6371000
-const WALK_SPEED_MS = 1
+export const WALK_SPEED_MS = 1.3 // usual outdoor walking speed (Murtagh et al., 2021)
 
 // Distance in metres between two [lat, lng] points.
 export function haversine([lat1, lng1], [lat2, lng2]) {

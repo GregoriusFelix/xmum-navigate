@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, ScanLine, Users, Utensils } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
 import ARGuide, { requestCompass } from './ARGuide.jsx';
@@ -34,6 +34,13 @@ export default function MapPage({ campus }) {
   const [route, setRoute] = useState(null);
   const [routeError, setRouteError] = useState('');
   const [expanded, setExpanded] = useState(true);
+  // Phone bottom sheet: dragged by its handle or title row. collapseBy is how far it slides down to show only the title.
+  const sheet = useRef(null);
+  const sheetContent = useRef(null);
+  const drag = useRef(null);
+  const dragged = useRef(false);
+  const [collapseBy, setCollapseBy] = useState(0);
+  const [dragY, setDragY] = useState(null);
   const [layersOpen, setLayersOpen] = useState(false);
   const [arOpen, setArOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
@@ -92,6 +99,45 @@ export default function MapPage({ campus }) {
   const browse = kind => { setCategory(kind); setDestination(null); };
   const categoryButtons = CATEGORIES.map(([kind, name, Icon]) => <button key={kind} data-kind={kind} aria-pressed={!selected && category === kind} onClick={() => browse(kind)}><span className="category-icon"><Icon size={18} strokeWidth={1.75} aria-hidden="true" /></span>{name}</button>);
 
+  useLayoutEffect(() => {
+    const element = sheet.current;
+    if (!element) return;
+    const measure = () => setCollapseBy(Math.max(0, element.offsetHeight - sheetContent.current.offsetTop));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const startDrag = event => {
+    dragged.current = false;
+    if (event.button !== 0 || !window.matchMedia('(max-width: 999px)').matches || event.target.closest('.route-sheet-top :is(button, a, select)')) return;
+    const from = expanded ? 0 : collapseBy;
+    drag.current = { startY: event.clientY, from, at: from, lastY: event.clientY, lastT: performance.now(), speed: 0, moved: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const moveDrag = event => {
+    const d = drag.current;
+    if (!d) return;
+    const delta = event.clientY - d.startY;
+    if (!d.moved && Math.abs(delta) < 6) return;
+    d.moved = true;
+    const now = performance.now();
+    d.speed = (event.clientY - d.lastY) / Math.max(1, now - d.lastT);
+    d.lastY = event.clientY; d.lastT = now;
+    d.at = Math.min(collapseBy, Math.max(0, d.from + delta));
+    setDragY(d.at);
+  };
+  // Let go above halfway and it opens, below and it closes; a quick flick wins over position.
+  const endDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.moved) return;
+    dragged.current = true;
+    setExpanded(Math.abs(d.speed) > 0.35 ? d.speed < 0 : d.at < collapseBy / 2);
+    setDragY(null);
+  };
+  const dragProps = { onPointerDown: startDrag, onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: endDrag };
+
   return <section className="map-section map-page" aria-label="Campus route planner">
     <h1 className="visually-hidden">XMUM campus map</h1>
     <div className="map-workspace">
@@ -106,10 +152,10 @@ export default function MapPage({ campus }) {
           onMap={instance => { map.current = instance; }}
           onSelect={setDestination} onSpot={id => { setSpotId(id); setMode('combined'); }}
           onPick={picking ? at => { setTestStart(at); setPicking(false); } : undefined}>
-          <div className="route-sheet">
+          <div ref={sheet} className={`route-sheet${dragY !== null ? ' is-dragging' : ''}`} style={{ '--sheet-y': `${dragY ?? (expanded ? 0 : collapseBy)}px` }}>
             <button className="locate-fab" aria-label="Show my location" disabled={!gps.coords} onClick={() => map.current?.setView(gps.coords, 18)}><LocateFixed size={24} aria-hidden="true" /></button>
-            <button className="sheet-handle" aria-label={expanded ? 'Collapse panel' : 'Expand panel'} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}><span /></button>
-            <div className="route-sheet-top">
+            <button className="sheet-handle" aria-label={expanded ? 'Collapse panel' : 'Expand panel'} aria-expanded={expanded} {...dragProps} onClick={() => { if (dragged.current) dragged.current = false; else setExpanded(!expanded); }}><span /></button>
+            <div className="route-sheet-top" {...dragProps}>
               <div>{selected ? <><Footprints size={18} aria-hidden="true" /><strong>{selected.name}</strong></> : <h2 className="explore-title">Explore XMUM</h2>}</div>
               <div>
                 {adminToken() && <button className="reset-button" aria-pressed={picking} onClick={() => setPicking(!picking)}><LocateFixed size={14} aria-hidden="true" /> Test start</button>}
@@ -117,7 +163,7 @@ export default function MapPage({ campus }) {
                 {(selected || testStart) && <button className="reset-button" onClick={() => { setDestination(null); setTestStart(null); setPicking(false); }}><RotateCcw size={14} aria-hidden="true" /> Close</button>}
               </div>
             </div>
-            <div className="route-sheet-content" hidden={!expanded}>
+            <div ref={sheetContent} className="route-sheet-content" {...(expanded ? {} : { inert: '' })}>
               {selected ? <>
                 <div className="route-modes" role="group" aria-label="Route type">
                   {MODES.map(([value, name]) => <button key={value} aria-pressed={mode === value} onClick={() => setMode(value)}>{name}</button>)}

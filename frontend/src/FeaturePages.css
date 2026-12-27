@@ -275,7 +275,16 @@ legend { padding: 0; margin-bottom: 8px; font-size: var(--text-sm); font-weight:
 .route-steps button > svg { color: var(--color-accent); }
 .route-steps button small { color: var(--color-muted); font-variant-numeric: tabular-nums; }
 /* On phones the sheet stops at half the screen and scrolls, so the open turn list never hides the map. */
-@media (max-width: 999px) { .map-shell .route-sheet-content { max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; } }
+@media (max-width: 999px) {
+  .map-shell .route-sheet-content { max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; }
+  /* The sheet slides under the bottom menu when closed; it follows the finger while dragged, then settles. */
+  .map-shell .map-page .route-sheet { transform: translateY(var(--sheet-y, 0px)); transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
+  .map-shell .map-page .route-sheet.is-dragging { transition: none; }
+  .map-shell .sheet-handle, .map-shell .route-sheet-top { touch-action: none; user-select: none; }
+  .map-shell .sheet-handle { cursor: grab; }
+  .map-shell .route-sheet.is-dragging .sheet-handle { cursor: grabbing; }
+}
+@media (max-width: 999px) and (prefers-reduced-motion: reduce) { .map-shell .map-page .route-sheet { transition: none; } }
 
 .door-dot { border-radius: 3px; background: var(--color-paper); border: 3px solid var(--map-route); }
 
@@ -285,7 +294,7 @@ legend { padding: 0; margin-bottom: 8px; font-size: var(--text-sm); font-weight:
 .tour-dim { position: fixed; inset: 0; pointer-events: none; }
 .tour-dim path { fill: oklch(0.16 0.03 263 / 0.66); }
 .tour-hole { position: fixed; border-radius: 16px; outline: 2px solid oklch(1 0 0 / 0.9); pointer-events: none; }
-.tour-card { position: fixed; padding: 20px; border-radius: 20px; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); box-shadow: 0 12px 32px oklch(0 0 0 / 0.28); }
+.tour-card { position: fixed; transition: top 450ms cubic-bezier(.65, 0, .35, 1), left 450ms cubic-bezier(.65, 0, .35, 1); padding: 20px; border-radius: 20px; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); box-shadow: 0 12px 32px oklch(0 0 0 / 0.28); }
 .tour-count { color: var(--color-muted); font-size: var(--text-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tour-card h2 { margin-top: 4px; font-size: 20px; letter-spacing: -.02em; }
 .tour-card p#tour-text { margin-top: 8px; font-size: var(--text-sm); line-height: 1.5; }
@@ -293,3 +302,4 @@ legend { padding: 0; margin-bottom: 8px; font-size: var(--text-sm); font-weight:
 .tour-actions .button { min-height: 44px; padding-inline: 18px; }
 .tour-skip { margin-right: auto; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-muted); font-size: var(--text-sm); }
 .tour-skip:hover { color: var(--color-ink); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .tour-card { transition: none; } }

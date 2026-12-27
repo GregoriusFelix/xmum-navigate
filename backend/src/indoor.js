@@ -1,6 +1,6 @@
 import { dijkstra } from './routing.js'
 
-const WALK_SPEED_MS = 1
+const WALK_SPEED_MS = 1.3 // usual outdoor walking speed (Murtagh et al., 2021)
 // Changing floor costs time, not walking distance, so each floor by lift or stairs carries a cost
 // in metre-equivalents (seconds at walking pace). Placeholder values until timed on campus.
 const CONNECTOR_COST = { lift: 8, stairs: 10 }

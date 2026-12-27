@@ -55,47 +55,68 @@ function placeCard(hole, w, h) {
   return options.find(Boolean) || middle;
 }
 
+// Between steps the highlight glides and resizes to the next feature, easing in and out.
+const GLIDE_MS = 450;
+const easeInOut = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+const SIDES = ['top', 'left', 'width', 'height'];
+const mix = (a, b, t) => Object.fromEntries(SIDES.map(k => [k, a[k] + (b[k] - a[k]) * t]));
+const same = (a, b) => a === b || (a && b && SIDES.every(k => Math.abs(a[k] - b[k]) < 0.5));
+
 export default function Tour({ onClose }) {
   const dialog = useRef(null);
   const next = useRef(null);
   const card = useRef(null);
   const [cardHeight, setCardHeight] = useState(220);
   const [index, setIndex] = useState(0);
-  const [rect, setRect] = useState(null);
+  // target: where the highlight is heading; shown: where it is drawn this frame.
+  const [hole, setHole] = useState({ target: null, shown: null });
+  const glide = useRef({ shown: null, from: null, start: 0 });
+  const stepRef = useRef(null);
   // Steps whose feature is not on screen (e.g. no scenic spots yet) are left out.
   const [steps] = useState(() => STEPS.filter(step => findTarget(step.target)));
   const step = steps[index];
+  stepRef.current = step;
 
   useEffect(() => { dialog.current.showModal(); }, []);
+  // A new step starts a glide from wherever the highlight is now.
+  useLayoutEffect(() => { glide.current.from = glide.current.shown; glide.current.start = performance.now(); }, [step]);
   // Re-measured every frame: map pins move after a resize or pan, and the highlight must follow them.
-  useLayoutEffect(() => {
-    if (!step) return;
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame;
-    const measure = () => {
-      const found = findTarget(step.target);
-      setRect(old => old && found && ['top', 'left', 'width', 'height'].every(k => Math.abs(old[k] - found[k]) < 0.5) ? old : found);
-      frame = requestAnimationFrame(measure);
+    const tick = now => {
+      const current = stepRef.current;
+      if (current) {
+        const found = findTarget(current.target), pad = current.pad ?? 8;
+        const target = found && { top: found.top - pad, left: found.left - pad, width: found.width + pad * 2, height: found.height + pad * 2 };
+        const g = glide.current;
+        const t = reduce || !g.from || !target ? 1 : Math.min(1, Math.max(0, (now - g.start) / GLIDE_MS));
+        const shown = t < 1 ? mix(g.from, target, easeInOut(t)) : target;
+        if (t === 1) g.from = null;
+        g.shown = shown;
+        setHole(old => same(old.target, target) && same(old.shown, shown) ? old : { target, shown });
+      }
+      frame = requestAnimationFrame(tick);
     };
-    measure();
+    frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [step]);
+  }, []);
   useEffect(() => { next.current?.focus(); }, [index]);
-  useLayoutEffect(() => { if (card.current) setCardHeight(card.current.offsetHeight); }, [index, rect?.width]);
+  useLayoutEffect(() => { if (card.current) setCardHeight(card.current.offsetHeight); }, [index, hole.target?.width]);
 
   const finish = () => { markSeen(); dialog.current?.open && dialog.current.close(); };
   if (!step) return <dialog ref={dialog} className="tour" onClose={onClose} />;
 
-  const pad = step.pad ?? 8;
-  const hole = rect && { top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 };
   const cardWidth = Math.min(360, innerWidth - 32);
-  const cardStyle = { width: cardWidth, ...placeCard(hole, cardWidth, cardHeight) };
+  // The card is placed for where the highlight ends up; its CSS transition carries it there.
+  const cardStyle = { width: cardWidth, ...placeCard(hole.target, cardWidth, cardHeight) };
   const last = index === steps.length - 1;
 
   return <dialog ref={dialog} className="tour" aria-labelledby="tour-title" aria-describedby="tour-text" onClose={onClose} onCancel={finish}>
     <svg className="tour-dim" width="100%" height="100%" aria-hidden="true">
-      <path fillRule="evenodd" d={`M0 0H${innerWidth}V${innerHeight}H0Z${hole ? roundRect(hole, 16) : ''}`} />
+      <path fillRule="evenodd" d={`M0 0H${innerWidth}V${innerHeight}H0Z${hole.shown ? roundRect(hole.shown, 16) : ''}`} />
     </svg>
-    {hole && <div className="tour-hole" style={hole} aria-hidden="true" />}
+    {hole.shown && <div className="tour-hole" style={hole.shown} aria-hidden="true" />}
     <div ref={card} className="tour-card" style={cardStyle}>
       <p className="tour-count">{index + 1} of {steps.length}</p>
       <h2 id="tour-title">{step.title}</h2>

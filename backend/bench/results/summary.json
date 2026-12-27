@@ -1,0 +1,30 @@
+{
+  "machine": {
+    "date": "2026-12-27T20:58:38.875Z",
+    "node": "v24.15.0",
+    "platform": "Windows_NT 10.0.26300 x64",
+    "cpu": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "cores": 16,
+    "ram_gb": 31,
+    "data": "D:\\Felix\\University\\@FYP\\xmum-navigate\\backend\\bench\\campus.custom.json",
+    "nodes": 300,
+    "paths": 443,
+    "pair_repeats": 10,
+    "route_repeats": 101,
+    "warmup": 200
+  },
+  "summary": {
+    "pairs": 89700,
+    "pairs_with_route": 89700,
+    "cost_mismatches": 0,
+    "median_of_medians_ms": {
+      "dijkstra": 0.048600000000000004,
+      "astar": 0.0217
+    },
+    "mean_expanded": {
+      "dijkstra": 151,
+      "astar": 41.64435897435897
+    },
+    "astar_fewer_or_equal_expanded_pct": 100
+  }
+}
