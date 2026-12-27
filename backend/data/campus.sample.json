@@ -1,5 +1,5 @@
 {
- "note": "Walkways come from the student's GPS-based campus dataset (Strava walks digitized in QGIS, 27/12/2026); the earlier OpenStreetMap walkway graph is kept in osm_graph.json for comparison. Buildings and the campus outline come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Offices, venues, menus, hours and scenic scores are sample data. Indoor floor plans are made-up sample layouts.",
+ "note": "Walkways come from the student's GPS-based campus dataset (Strava walks digitized in QGIS, 28/12/2026, final version with path types and building entrances); the earlier OpenStreetMap walkway graph is kept in osm_graph.json for comparison. Buildings and the campus outline come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Offices, venues, menus, hours and scenic scores are sample data. Indoor floor plans are made-up sample layouts.",
  "boundary": [
   [
    2.8337373,
@@ -163,7 +163,41 @@
     2.830789,
     101.702425
    ],
-   "node": "N195"
+   "node": "N195",
+   "entrances": [
+    {
+     "id": "a-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8308963,
+      101.7023221
+     ]
+    },
+    {
+     "id": "a-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8308436,
+      101.7022227
+     ]
+    },
+    {
+     "id": "a-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8304757,
+      101.702533
+     ]
+    },
+    {
+     "id": "a-e4",
+     "name": "Entrance 4",
+     "coords": [
+      2.8307957,
+      101.7026492
+     ]
+    }
+   ]
   },
   {
    "id": "b",
@@ -185,7 +219,41 @@
     2.831267,
     101.703822
    ],
-   "node": "N178"
+   "node": "N178",
+   "entrances": [
+    {
+     "id": "c-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8310509,
+      101.7034688
+     ]
+    },
+    {
+     "id": "c-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8314343,
+      101.7037876
+     ]
+    },
+    {
+     "id": "c-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8311378,
+      101.7041746
+     ]
+    },
+    {
+     "id": "c-e4",
+     "name": "Entrance 4",
+     "coords": [
+      2.8307549,
+      101.7039002
+     ]
+    }
+   ]
   },
   {
    "id": "d",
@@ -196,7 +264,41 @@
     2.834098,
     101.706439
    ],
-   "node": "N089"
+   "node": "N089",
+   "entrances": [
+    {
+     "id": "d-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8341984,
+      101.706239
+     ]
+    },
+    {
+     "id": "d-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8340045,
+      101.7062051
+     ]
+    },
+    {
+     "id": "d-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8338234,
+      101.7064216
+     ]
+    },
+    {
+     "id": "d-e4",
+     "name": "Entrance 4",
+     "coords": [
+      2.8339389,
+      101.7065612
+     ]
+    }
+   ]
   },
   {
    "id": "e",
@@ -207,7 +309,49 @@
     2.832444,
     101.706873
    ],
-   "node": "N139"
+   "node": "N139",
+   "entrances": [
+    {
+     "id": "e-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8325193,
+      101.7063686
+     ]
+    },
+    {
+     "id": "e-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.832762,
+      101.7069473
+     ]
+    },
+    {
+     "id": "e-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8322318,
+      101.7069743
+     ]
+    },
+    {
+     "id": "e-e4",
+     "name": "Entrance 4",
+     "coords": [
+      2.8325625,
+      101.707414
+     ]
+    },
+    {
+     "id": "e-e5",
+     "name": "Entrance 5",
+     "coords": [
+      2.8324954,
+      101.7074164
+     ]
+    }
+   ]
   },
   {
    "id": "f",
@@ -229,7 +373,41 @@
     2.8311,
     101.705269
    ],
-   "node": "N171"
+   "node": "N171",
+   "entrances": [
+    {
+     "id": "g-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8311006,
+      101.7050158
+     ]
+    },
+    {
+     "id": "g-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8307927,
+      101.7052243
+     ]
+    },
+    {
+     "id": "g-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8310012,
+      101.7055478
+     ]
+    },
+    {
+     "id": "g-e4",
+     "name": "Entrance 4",
+     "coords": [
+      2.831278,
+      101.7053609
+     ]
+    }
+   ]
   },
   {
    "id": "h",
@@ -240,7 +418,33 @@
     2.834396,
     101.703444
    ],
-   "node": "N032"
+   "node": "N300",
+   "entrances": [
+    {
+     "id": "h-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8339103,
+      101.70345
+     ]
+    },
+    {
+     "id": "h-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8343157,
+      101.7031804
+     ]
+    },
+    {
+     "id": "h-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8343214,
+      101.7036378
+     ]
+    }
+   ]
   },
   {
    "id": "i",
@@ -251,7 +455,25 @@
     2.833212,
     101.703145
    ],
-   "node": "N246"
+   "node": "N246",
+   "entrances": [
+    {
+     "id": "i-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8332564,
+      101.7030282
+     ]
+    },
+    {
+     "id": "i-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8328844,
+      101.7030268
+     ]
+    }
+   ]
   },
   {
    "id": "ly1",
@@ -284,7 +506,25 @@
     2.833942,
     101.704084
    ],
-   "node": "N045"
+   "node": "N045",
+   "entrances": [
+    {
+     "id": "ly4-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.834041,
+      101.7042437
+     ]
+    },
+    {
+     "id": "ly4-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8339747,
+      101.7038822
+     ]
+    }
+   ]
   },
   {
    "id": "ly5",
@@ -295,7 +535,25 @@
     2.833946,
     101.704753
    ],
-   "node": "N056"
+   "node": "N056",
+   "entrances": [
+    {
+     "id": "ly5-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8339968,
+      101.7049209
+     ]
+    },
+    {
+     "id": "ly5-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8340029,
+      101.7045449
+     ]
+    }
+   ]
   },
   {
    "id": "ly6",
@@ -306,7 +564,25 @@
     2.834521,
     101.702058
    ],
-   "node": "N018"
+   "node": "N018",
+   "entrances": [
+    {
+     "id": "ly6-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.834602,
+      101.7021997
+     ]
+    },
+    {
+     "id": "ly6-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.834589,
+      101.701852
+     ]
+    }
+   ]
   },
   {
    "id": "ly7",
@@ -339,7 +615,25 @@
     2.834581,
     101.704902
    ],
-   "node": "N061"
+   "node": "N061",
+   "entrances": [
+    {
+     "id": "ly9-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8346626,
+      101.7050681
+     ]
+    },
+    {
+     "id": "ly9-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8346237,
+      101.7047112
+     ]
+    }
+   ]
   },
   {
    "id": "d1",
@@ -350,7 +644,25 @@
     2.833223,
     101.707006
    ],
-   "node": "N103"
+   "node": "N103",
+   "entrances": [
+    {
+     "id": "d1-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8332829,
+      101.7068845
+     ]
+    },
+    {
+     "id": "d1-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8331356,
+      101.7071982
+     ]
+    }
+   ]
   },
   {
    "id": "d2",
@@ -372,7 +684,25 @@
     2.83329,
     101.706309
    ],
-   "node": "N094"
+   "node": "N094",
+   "entrances": [
+    {
+     "id": "d3-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.83349,
+      101.7063703
+     ]
+    },
+    {
+     "id": "d3-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.833152,
+      101.7061379
+     ]
+    }
+   ]
   },
   {
    "id": "d4",
@@ -394,7 +724,33 @@
     2.834467,
     101.705693
    ],
-   "node": "N084"
+   "node": "N084",
+   "entrances": [
+    {
+     "id": "d5-e1",
+     "name": "Entrance 1",
+     "coords": [
+      2.8343504,
+      101.7053277
+     ]
+    },
+    {
+     "id": "d5-e2",
+     "name": "Entrance 2",
+     "coords": [
+      2.8342737,
+      101.7056711
+     ]
+    },
+    {
+     "id": "d5-e3",
+     "name": "Entrance 3",
+     "coords": [
+      2.8345683,
+      101.7055595
+     ]
+    }
+   ]
   }
  ],
  "offices": [
@@ -588,7 +944,6 @@
  ],
  "nodes": {
   "type": "FeatureCollection",
-  "xy_coordinate_resolution": 1e-07,
   "features": [
    {
     "type": "Feature",
@@ -4437,18 +4792,69 @@
       2.8297011
      ]
     }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "node_id": "N298"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      101.70345,
+      2.8339103
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "node_id": "N299"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      101.7031804,
+      2.8343157
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "node_id": "N300"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      101.7036378,
+      2.8343214
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "node_id": "N301"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      101.7034757,
+      2.833759
+     ]
+    }
    }
   ]
  },
  "paths": {
   "type": "FeatureCollection",
-  "xy_coordinate_resolution": 1e-07,
   "features": [
    {
     "type": "Feature",
     "properties": {
      "path_id": "P001",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4476,7 +4882,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P002",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4544,7 +4950,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P004",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4580,7 +4986,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P005",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4612,7 +5018,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P006",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4680,7 +5086,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P008",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4716,7 +5122,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P009",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4756,7 +5162,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P010",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4792,7 +5198,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P011",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4856,7 +5262,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P013",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4884,7 +5290,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P014",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4920,7 +5326,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P015",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4952,7 +5358,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P016",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -4980,7 +5386,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P017",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5008,7 +5414,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P018",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5100,7 +5506,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P021",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5164,7 +5570,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P023",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5192,7 +5598,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P024",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5220,7 +5626,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P025",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5248,7 +5654,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P026",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5276,7 +5682,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P027",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5316,7 +5722,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P028",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5352,7 +5758,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P029",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5380,7 +5786,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P030",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5408,7 +5814,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P031",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5436,7 +5842,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P032",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5464,7 +5870,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P033",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5528,7 +5934,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P035",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5564,7 +5970,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P036",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5592,13 +5998,13 @@
     "type": "Feature",
     "properties": {
      "path_id": "P037",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
-     "length_m": 69.0,
+     "length_m": 34.9,
      "source_node": "N005",
-     "target_node": "N035",
+     "target_node": "N301",
      "is_closed": false,
      "source": "gps"
     },
@@ -5614,12 +6020,8 @@
        2.8337444
       ],
       [
-       101.7035825,
-       2.8337741
-      ],
-      [
-       101.7037815,
-       2.8337711
+       101.7034757,
+       2.833759
       ]
      ]
     }
@@ -5628,7 +6030,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P038",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5688,7 +6090,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P040",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5720,7 +6122,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P041",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5748,7 +6150,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P042",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5808,7 +6210,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P044",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5836,7 +6238,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P045",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5864,7 +6266,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P046",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5896,7 +6298,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P047",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5936,7 +6338,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P048",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5964,7 +6366,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P049",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -5992,7 +6394,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P050",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6020,7 +6422,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P051",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6048,7 +6450,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P052",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6076,7 +6478,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P053",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6116,7 +6518,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P054",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6160,7 +6562,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P055",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6192,7 +6594,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P056",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6220,7 +6622,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P057",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6248,7 +6650,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P058",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6276,7 +6678,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P059",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6304,7 +6706,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P060",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6360,7 +6762,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P062",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6388,7 +6790,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P063",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6416,7 +6818,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P064",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6444,7 +6846,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P065",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6484,7 +6886,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P066",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6552,7 +6954,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P068",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6592,7 +6994,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P069",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6628,7 +7030,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P070",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6656,7 +7058,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P071",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6684,7 +7086,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P072",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6712,7 +7114,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P073",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6740,7 +7142,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P074",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6768,7 +7170,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P075",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6804,7 +7206,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P076",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6872,7 +7274,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P078",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6900,7 +7302,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P079",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6960,7 +7362,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P081",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -6988,7 +7390,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P082",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7072,7 +7474,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P085",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7100,7 +7502,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P086",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7128,7 +7530,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P087",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7164,7 +7566,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P088",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7200,7 +7602,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P089",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7228,7 +7630,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P090",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7260,7 +7662,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P091",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7292,7 +7694,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P092",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7352,7 +7754,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P094",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7380,7 +7782,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P095",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7408,7 +7810,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P096",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7440,7 +7842,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P097",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7560,7 +7962,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P101",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7592,7 +7994,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P102",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7620,7 +8022,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P103",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7648,7 +8050,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P104",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7680,7 +8082,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P105",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7708,7 +8110,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P106",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7740,7 +8142,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P107",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7768,7 +8170,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P108",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7796,7 +8198,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P109",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7824,7 +8226,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P110",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7856,7 +8258,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P111",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7888,7 +8290,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P112",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7916,7 +8318,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P113",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -7976,7 +8378,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P115",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8016,7 +8418,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P116",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8044,7 +8446,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P117",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8072,7 +8474,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P118",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8104,7 +8506,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P119",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8160,7 +8562,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P121",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8272,7 +8674,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P125",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8300,7 +8702,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P126",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8328,7 +8730,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P127",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8384,7 +8786,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P129",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8412,7 +8814,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P130",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8440,7 +8842,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P131",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8636,7 +9038,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P138",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8824,7 +9226,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P144",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8852,7 +9254,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P145",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8880,7 +9282,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P146",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -8972,7 +9374,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P149",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9000,7 +9402,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P150",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9040,7 +9442,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P151",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9108,7 +9510,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P153",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9136,7 +9538,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P154",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9168,7 +9570,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P155",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9200,7 +9602,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P156",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9228,7 +9630,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P157",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9256,7 +9658,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P158",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9284,7 +9686,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P159",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9312,7 +9714,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P160",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9340,7 +9742,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P161",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9400,7 +9802,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P163",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9540,7 +9942,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P168",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9596,7 +9998,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P170",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9624,7 +10026,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P171",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9652,7 +10054,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P172",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9708,7 +10110,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P174",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9736,7 +10138,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P175",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9772,7 +10174,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P176",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9836,7 +10238,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P178",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9864,7 +10266,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P179",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -9976,7 +10378,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P183",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10004,7 +10406,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P184",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10032,7 +10434,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P185",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10060,7 +10462,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P186",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10144,7 +10546,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P189",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10172,7 +10574,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P190",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10228,7 +10630,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P192",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10312,7 +10714,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P195",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10344,7 +10746,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P196",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10400,7 +10802,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P198",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10724,7 +11126,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P209",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -10756,7 +11158,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P210",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -11320,7 +11722,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P229",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -11620,7 +12022,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P239",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -11792,7 +12194,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P245",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -11848,7 +12250,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P247",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12024,7 +12426,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P253",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12052,7 +12454,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P254",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12084,7 +12486,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P255",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12352,7 +12754,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P264",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12652,7 +13054,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P273",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -12696,7 +13098,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P274",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -13060,7 +13462,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P282",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -13294,7 +13696,7 @@
        2.8300238
       ],
       [
-       101.7,
+       101.6999992,
        2.8299645
       ],
       [
@@ -13504,7 +13906,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P291",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -13996,7 +14398,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P306",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14024,7 +14426,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P307",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14124,7 +14526,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P310",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14312,7 +14714,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P315",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14576,7 +14978,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P323",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14604,7 +15006,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P324",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14632,7 +15034,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P325",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14764,7 +15166,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P329",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -14792,7 +15194,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P330",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -16248,7 +16650,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P373",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -16276,7 +16678,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P374",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -16304,7 +16706,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P375",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -16504,7 +16906,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P381",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17664,7 +18066,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P414",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17696,7 +18098,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P415",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17728,7 +18130,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P416",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17760,7 +18162,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P417",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17788,7 +18190,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P418",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17816,7 +18218,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P419",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17848,7 +18250,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P420",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17960,7 +18362,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P424",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -17992,7 +18394,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P425",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18020,7 +18422,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P426",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18060,7 +18462,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P427",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18116,7 +18518,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P429",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18148,7 +18550,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P430",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18240,7 +18642,7 @@
     "type": "Feature",
     "properties": {
      "path_id": "P433",
-     "type": "walkway",
+     "type": "shared_road",
      "covered": false,
      "accessible": true,
      "width": null,
@@ -18444,6 +18846,122 @@
       [
        101.7023221,
        2.8308963
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "path_id": "P440",
+     "type": "walkway",
+     "covered": false,
+     "accessible": true,
+     "width": null,
+     "length_m": 8.8,
+     "source_node": "N006",
+     "target_node": "N299",
+     "is_closed": false,
+     "source": "gps"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       101.703102,
+       2.834311
+      ],
+      [
+       101.7031804,
+       2.8343157
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "path_id": "P441",
+     "type": "walkway",
+     "covered": false,
+     "accessible": true,
+     "width": null,
+     "length_m": 10.9,
+     "source_node": "N033",
+     "target_node": "N300",
+     "is_closed": false,
+     "source": "gps"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       101.7037358,
+       2.8343217
+      ],
+      [
+       101.7036378,
+       2.8343214
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "path_id": "P442",
+     "type": "shared_road",
+     "covered": false,
+     "accessible": true,
+     "width": null,
+     "length_m": 34.1,
+     "source_node": "N301",
+     "target_node": "N035",
+     "is_closed": false,
+     "source": "gps"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       101.7034757,
+       2.833759
+      ],
+      [
+       101.7035825,
+       2.8337741
+      ],
+      [
+       101.7037815,
+       2.8337711
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "path_id": "P443",
+     "type": "walkway",
+     "covered": false,
+     "accessible": true,
+     "width": null,
+     "length_m": 17.1,
+     "source_node": "N301",
+     "target_node": "N298",
+     "is_closed": false,
+     "source": "gps"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       101.7034757,
+       2.833759
+      ],
+      [
+       101.70345,
+       2.8339103
       ]
      ]
     }
