@@ -25,7 +25,9 @@ test('each office sits on the floor its record gives, and the route there change
     const room = building?.rooms.find(r => r.officeId === office.id)
     if (!room) continue
     assert.equal(room.floor, String(office.floor), office.name)
-    const route = indoorRoute(building, 'G:entrance', room.id)
+    // Start at the building's first ground-floor entrance (A1 and A2 name it G:entrance; B1 has several).
+    const start = building.nodes.find(n => n.floor === 'G' && n.entrance).id
+    const route = indoorRoute(building, start, room.id)
     assert.deepEqual([route.legs[0].floor, route.legs.at(-1).floor], ['G', room.floor])
     assert.ok(route.steps.some(step => step.kind === 'lift' || step.kind === 'stairs'), `${office.name} needs a floor change`)
   }

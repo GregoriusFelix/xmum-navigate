@@ -198,7 +198,7 @@ export default function IndoorPage({ campus }) {
           <p>{officePlace?.name}, {floorLabel(office.floor)}{office.room ? `, room ${office.room}` : ''}</p>
         </div>
         <ol className="indoor-steps office-directions">{office.directions.map(stepText => <li key={stepText}><span>{stepText}</span></li>)}</ol>
-        {building.placeId === office.placeId ? <p className="indoor-hint">The plan shows {building.name}{building.sample ? ' (sample layout)' : ', traced from its evacuation plans, so room positions are approximate'}.</p>
+        {building.placeId === office.placeId ? <p className="indoor-hint">The plan shows {building.name}{building.sample ? ' (sample layout)' : ', drawn from its evacuation plans and an on-site check, so room positions are approximate'}.</p>
           : <p className="indoor-hint">No floor plan has been added for {officePlace?.name} yet. Follow the written directions.</p>}
         <p className="indoor-foot"><a href={`/map?destination=${encodeURIComponent(office.id)}`}><Footprints size={16} aria-hidden="true" />Walk to {officePlace?.name} on the outdoor map</a></p>
         <button className="button secondary" onClick={() => setPick({ placeId, roomId: null })}>Browse rooms instead</button>
