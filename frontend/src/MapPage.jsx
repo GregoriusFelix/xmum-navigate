@@ -74,13 +74,17 @@ export default function MapPage({ campus }) {
   const startKey = start?.map(n => n.toFixed(4)).join();
   const via = mode === 'combined' ? spotId : undefined;
 
+  // The route the user asked for: destination, mode and scenic stop. A new one clears the old line and refits the map;
+  // a new start while walking only swaps the line in place, so the map does not jump or flicker as the GPS updates.
+  const routeKey = selected && [selected.id, mode, via].join('|');
+  const shownKey = useRef(null);
   useEffect(() => {
-    setRoute(null);
+    if (routeKey !== shownKey.current) { setRoute(null); shownKey.current = routeKey; }
     setRouteError('');
     if (!selected || !start) return;
     let stale = false;
     api('/route', { method: 'POST', body: { start, destinationId: selected.id, mode, spotId: via, manualStart: Boolean(testStart) } })
-      .then(found => { if (!stale) setRoute(found); })
+      .then(found => { if (!stale) setRoute({ ...found, key: routeKey }); })
       .catch(error => { if (!stale) setRouteError(ROUTE_ERRORS[error.code] || 'The route could not load. Check your connection and try again.'); });
     return () => { stale = true; };
   }, [selected?.id, startKey, mode, via]);

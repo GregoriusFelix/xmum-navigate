@@ -17,6 +17,29 @@ export function loadLeaflet() {
   return leafletPromise;
 }
 
+// Draws each corner of the route as a short curve (at most 4 m), so the line reads as a walk rather than a zig-zag.
+// Only the drawing changes: the start, the end and the route itself stay exactly the same.
+export function roundCorners(points, radius = 4) {
+  if (points.length < 3) return points;
+  const m = 111320, kx = Math.cos(points[0][0] * Math.PI / 180);
+  const dist = (a, b) => Math.hypot((b[0] - a[0]) * m, (b[1] - a[1]) * m * kx);
+  const toward = (a, b, d) => { const t = d / dist(a, b); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+  const out = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [prev, at, next] = [points[i - 1], points[i], points[i + 1]];
+    const d1 = dist(prev, at), d2 = dist(at, next);
+    if (d1 < 0.05 || d2 < 0.05) { out.push(at); continue; }
+    const r = Math.min(radius, d1 * 0.4, d2 * 0.4);
+    const a = toward(at, prev, r), b = toward(at, next, r);
+    for (let s = 0; s <= 4; s++) {
+      const t = s / 4, u = 1 - t;
+      out.push([u * u * a[0] + 2 * u * t * at[0] + t * t * b[0], u * u * a[1] + 2 * u * t * at[1] + t * t * b[1]]);
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
 export default function CampusMap({ campus, selected, route, position, testStart, spotId, onMap, onSelect, onSpot, onPick, children }) {
   const element = useRef(null);
   const mapRef = useRef(null);
@@ -41,14 +64,15 @@ export default function CampusMap({ campus, selected, route, position, testStart
     let observer;
     loadLeaflet().then(L => {
       if (cancelled) return;
-      const map = L.map(element.current, { zoomControl: false, attributionControl: false, minZoom: 15, maxZoom: 19, maxBounds: L.latLngBounds(campus.boundary).pad(1.5), maxBoundsViscosity: 1, scrollWheelZoom: false });
+      // zoomSnap 0.25 lets a pinch stop where the fingers stop instead of jumping to the next whole level.
+      const map = L.map(element.current, { zoomControl: false, attributionControl: false, zoomSnap: 0.25, zoomDelta: 0.5, minZoom: 15, maxZoom: 19, maxBounds: L.latLngBounds(campus.boundary).pad(1.5), maxBoundsViscosity: 1, scrollWheelZoom: false });
       mapRef.current = map;
       onMap?.(map);
       fitCampus();
       setZoom(map.getZoom());
       map.on('zoomend', () => setZoom(map.getZoom()));
       // A pinch zoom on some phones leaves the route clipped to the old view; redrawing after each move fixes it.
-      map.on('zoomend moveend', () => layers.current.route?.eachLayer(line => line.redraw()));
+      map.on('zoomend', () => layers.current.route?.eachLayer(line => line.redraw()));
       map.on('click', event => handlers.current.onPick?.([event.latlng.lat, event.latlng.lng]));
       const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
       tiles.on('tileerror', () => { if (!cancelled) setStatus('tiles-error'); });
@@ -97,22 +121,37 @@ export default function CampusMap({ campus, selected, route, position, testStart
     const L = window.L;
     const tokens = getComputedStyle(document.documentElement);
     const dot = (className, html, size) => L.divIcon({ className, html, iconSize: size, iconAnchor: [size[1] / 2, size[1] / 2] });
-    Object.values(layers.current).forEach(layer => layer.remove());
-    layers.current = {};
+    ['route', 'testStart', 'doors'].forEach(key => { layers.current[key]?.remove(); delete layers.current[key]; });
     if (route) {
+      const line = roundCorners(route.points);
       layers.current.route = L.layerGroup([
-        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route-casing').trim(), weight: 9, lineCap: 'round', interactive: false, noClip: true }),
-        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route').trim(), weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, noClip: true }),
+        L.polyline(line, { color: tokens.getPropertyValue('--map-route-casing').trim(), weight: 9, lineCap: 'round', lineJoin: 'round', interactive: false, noClip: true, smoothFactor: 0.5 }),
+        L.polyline(line, { color: tokens.getPropertyValue('--map-route').trim(), weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, noClip: true, smoothFactor: 0.5 }),
       ]).addTo(map);
     }
-    if (position) layers.current.position = L.marker(position, { interactive: false, keyboard: false, icon: dot('you-dot', '', [22, 22]) }).addTo(map);
     if (testStart) layers.current.testStart = L.marker(testStart, { interactive: false, keyboard: false, icon: dot('sample-start', '<span>S</span><strong>Test start</strong>', [120, 36]) }).addTo(map);
     // The chosen building's doors, so users can see which side the route ends on.
     const doors = selected?.place?.entrances || [];
     if (doors.length) layers.current.doors = L.layerGroup(doors.map(door => L.marker(door.coords, { interactive: false, keyboard: false, icon: dot('door-dot', '', [14, 14]) }))).addTo(map);
-  }, [route, position?.join(), testStart?.join(), selected?.place?.id, status]);
+  }, [route, testStart?.join(), selected?.place?.id, status]);
 
-  useEffect(() => { if (route && mapRef.current) fit(route.points); }, [route]);
+  // The position dot is moved, not rebuilt, so a GPS update every second does not redraw the route.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !window.L) return;
+    if (!position) { layers.current.position?.remove(); delete layers.current.position; return; }
+    if (layers.current.position) layers.current.position.setLatLng(position);
+    else layers.current.position = window.L.marker(position, { interactive: false, keyboard: false, icon: window.L.divIcon({ className: 'you-dot', html: '', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(map);
+  }, [position?.join(), status]);
+
+  // Fit the map once per asked-for route; later updates of the same route (new start while walking) leave the view alone.
+  const fitted = useRef(null);
+  useEffect(() => {
+    if (!route || !mapRef.current) { if (!route) fitted.current = null; return; }
+    if (route.key && route.key === fitted.current) return;
+    fitted.current = route.key || null;
+    fit(route.points);
+  }, [route]);
   // Dorm pins crowd together when zoomed out, so they appear from zoom 17 (a selected one always shows).
   useEffect(() => { element.current?.classList.toggle('hide-small-pins', zoom < 17); }, [zoom]);
 

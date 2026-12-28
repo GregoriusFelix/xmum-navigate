@@ -187,6 +187,14 @@ select { appearance: none; display: block; width: 100%; min-height: 56px; paddin
 /* Minimal Leaflet layout, independent of its hosted stylesheet and marker images. */
 .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer { position: absolute; left: 0; top: 0; }
 .leaflet-container { overflow: hidden; -webkit-tap-highlight-color: var(--color-transparent); background: var(--map-land); touch-action: pan-x pan-y; }
+/* Leaflet handles drag and pinch itself; without this the phone's own scrolling fights the map and gestures stutter. */
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-tile-container, .leaflet-marker-icon, .leaflet-pane > svg path { pointer-events: none; }
+.leaflet-marker-icon button { pointer-events: auto; }
+.leaflet-tile, .leaflet-marker-icon { -webkit-user-drag: none; user-select: none; }
+/* Keeps the moving panes on the graphics card while the map is dragged or zoomed. */
+.leaflet-map-pane, .leaflet-tile-container { will-change: transform; }
 .leaflet-tile { visibility: hidden; max-width: none !important; max-height: none !important; user-select: none; }
 .leaflet-tile-loaded { visibility: inherit; }
 .leaflet-zoom-animated { transform-origin: 0 0; }
