@@ -11,7 +11,9 @@ export default function MapSearch({ destinations, selected, position, onSelect, 
   const area = useRef(null);
   const input = useRef(null);
   const term = query === selected?.name ? '' : query.trim().toLowerCase();
-  const matches = destinations.filter(item => `${item.name} ${item.place.name}`.toLowerCase().includes(term));
+  // A building already routes to its nearest door, so single entrances are listed only when the user asks for one.
+  const wantsDoor = /entr|door|gate/.test(term);
+  const matches = destinations.filter(item => (item.kind !== 'entrance' || wantsDoor) && `${item.name} ${item.place.name}`.toLowerCase().includes(term));
   useEffect(() => { setQuery(selected?.name || ''); }, [selected]);
   useEffect(() => {
     const close = e => { if (!area.current?.contains(e.target)) setOpen(false); };

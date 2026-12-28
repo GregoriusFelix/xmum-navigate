@@ -12,7 +12,7 @@ const STEPS = [
   { target: '.category-grid, .map-chips', title: 'Browse by type', text: 'Not sure of the name? Pick Buildings, Residences, Offices, Venues or Food to see everything of that kind.' },
   { target: '.map-pin:not(.is-small)', pad: 10, title: 'Tap a building on the map', text: 'Each circle is a building. Tapping one plans a route there from where you are.' },
   { target: '.spot-pin', pad: 10, title: 'Scenic spots', text: 'Stars mark scenic places. Tap a star to walk past it on the way to your destination.' },
-  { target: '.route-sheet', title: 'Your route', text: 'After you choose a place, this panel shows the walking time, three route types (Shortest, Scenic, Scenic stop), step-by-step directions and the AR camera guide.' },
+  { target: '.route-sheet', title: 'Your route', text: 'After you choose a place, this panel shows the walking time, three route types (Shortest, Scenic, Scenic stop), and step-by-step directions.' },
   { target: '.locate-fab', pad: 6, title: 'Find yourself', text: 'Centres the map on your location. Routing works when you are on campus and location is allowed.' },
   { target: '.map-layers .icon-button', pad: 6, title: 'Outdoor or indoor', text: 'Switch between this outdoor map and indoor floor plans for offices.' },
   { target: '.bottom-navigation', title: 'More of XMUM', text: 'Find event venues, canteen menus and your profile here. You can replay this tour from the Explore panel any time.' },

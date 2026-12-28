@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Building2, ChevronDown, Compass, Footprints, Info, Map, Utensils } from 'lucide-react';
 import { api } from './api.js';
 import SCurve from './SCurve.jsx';
@@ -56,6 +56,9 @@ export function VenuesPage({ campus, user, setUser }) {
   const [need, setNeed] = useState({ participants: 30, eventType: eventTypes.includes(requested) ? requested : eventTypes[0], facilities: [], setting: 'any' });
   const [found, setFound] = useState(null);
   const [error, setError] = useState('');
+  const resultsRef = useRef(null);
+  // On a phone the results appear below the form, so they are scrolled into view.
+  useEffect(() => { if (found) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [found]);
   const update = change => { setNeed({ ...need, ...change }); setFound(null); };
   const submit = async event => {
     event.preventDefault();
@@ -78,7 +81,7 @@ export function VenuesPage({ campus, user, setUser }) {
           <button className="button primary" type="submit">Find venues</button>
           {error && <p role="alert">{error}</p>}
         </form>
-        <div aria-live="polite">{found && <ol className="venue-results">{found.map(({ venue, score }) => {
+        <div aria-live="polite" ref={resultsRef} className="venue-results-anchor">{found && <ol className="venue-results">{found.map(({ venue, score }) => {
           const item = campus.venues.find(entry => entry.id === venue.id) || venue;
           const isSaved = user?.saved.includes(venue.id);
           return <li key={venue.id} className="life-module"><div className="venue-result"><span className="sample-label">{score}% match</span><strong>{venue.name}</strong><p>{item.place?.name} · up to {venue.capacity} people · {venue.setting}</p><p>{venue.description}</p></div><div className="venue-actions"><NavigateHere item={venue} />{user && <button className="text-button save-button" aria-pressed={isSaved} onClick={() => api(`/me/saved/${venue.id}`, { method: isSaved ? 'DELETE' : 'PUT' }).then(setUser).catch(failure => setError(failure.message))}><Bookmark size={18} aria-hidden="true" fill={isSaved ? 'currentColor' : 'none'} /> {isSaved ? 'Saved' : 'Save'}</button>}</div></li>;

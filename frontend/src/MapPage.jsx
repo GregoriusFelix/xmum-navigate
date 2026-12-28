@@ -88,6 +88,8 @@ export default function MapPage({ campus }) {
   }, [selected?.id, startKey, mode, via]);
 
   const setDestination = item => {
+    // A new destination starts on the shortest route, so a scenic choice for the last place does not carry over.
+    if (selected && item?.id !== selected.id) setMode('shortest');
     setSelected(item);
     setExpanded(true);
     const url = new URL(window.location.href);
