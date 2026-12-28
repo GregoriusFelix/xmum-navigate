@@ -47,6 +47,8 @@ export default function CampusMap({ campus, selected, route, position, testStart
       fitCampus();
       setZoom(map.getZoom());
       map.on('zoomend', () => setZoom(map.getZoom()));
+      // A pinch zoom on some phones leaves the route clipped to the old view; redrawing after each move fixes it.
+      map.on('zoomend moveend', () => layers.current.route?.eachLayer(line => line.redraw()));
       map.on('click', event => handlers.current.onPick?.([event.latlng.lat, event.latlng.lng]));
       const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
       tiles.on('tileerror', () => { if (!cancelled) setStatus('tiles-error'); });
@@ -99,8 +101,8 @@ export default function CampusMap({ campus, selected, route, position, testStart
     layers.current = {};
     if (route) {
       layers.current.route = L.layerGroup([
-        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route-casing').trim(), weight: 9, lineCap: 'round', interactive: false }),
-        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route').trim(), weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false }),
+        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route-casing').trim(), weight: 9, lineCap: 'round', interactive: false, noClip: true }),
+        L.polyline(route.points, { color: tokens.getPropertyValue('--map-route').trim(), weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, noClip: true }),
       ]).addTo(map);
     }
     if (position) layers.current.position = L.marker(position, { interactive: false, keyboard: false, icon: dot('you-dot', '', [22, 22]) }).addTo(map);
