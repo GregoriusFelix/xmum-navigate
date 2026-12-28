@@ -80,3 +80,12 @@ test('a building with entrances routes to its nearest door and ends at that door
   if (office) assert.equal(destinationGoals(data, office.id).length, 2)
   assert.deepEqual(destinationGoals(data, 'b'), [{ node: data.places.find(p => p.id === 'b').node }])
 })
+
+test('route distances are whole metres', () => {
+  const data = load()
+  const place = data.places.find(p => p.id === 'a')
+  for (const mode of ['shortest', 'scenic']) {
+    const r = findRoute(data, { start: START, goalNode: place.node, mode })
+    assert.ok(Number.isInteger(r.distance) && Number.isInteger(r.extra))
+  }
+})

@@ -183,8 +183,9 @@ export function findRoute(data, { start, goalNode, end, mode = 'shortest', spotI
   const lead = Math.round(haversine(start, coords.get(startNode)))
   // Likewise the last steps from the path junction to the entrance door.
   const tail = end ? Math.round(haversine(coords.get(goalNode), end)) : 0
-  const distance = lead + tail + edges.reduce((sum, edge) => sum + edge.length, 0)
-  const shortest = mode === 'shortest' ? distance : lead + tail + run(lengthGraph, startNode, goalNode).edges.reduce((sum, edge) => sum + edge.length, 0)
+  // Path lengths carry decimals (0.1 m), so totals are rounded to whole metres before they are shown.
+  const distance = Math.round(lead + tail + edges.reduce((sum, edge) => sum + edge.length, 0))
+  const shortest = mode === 'shortest' ? distance : Math.round(lead + tail + run(lengthGraph, startNode, goalNode).edges.reduce((sum, edge) => sum + edge.length, 0))
   const points = [start, coords.get(startNode), ...edges.flatMap(edge => edge.line.slice(1)), ...(end ? [end] : [])]
   return {
     points,

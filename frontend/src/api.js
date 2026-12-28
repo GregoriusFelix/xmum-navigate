@@ -42,7 +42,7 @@ export function withDestinations(data) {
 
 export function destinationDetail(item) {
   if (item.kind === 'entrance') return `Entrance of ${item.place.name}`
-  if (item.kind === 'office') return `${item.place.name}, Floor ${item.floor}`
+  if (item.kind === 'office') return `${item.place.name}, ${Number(item.floor) === 0 ? 'Ground floor' : `Floor ${item.floor}`}`
   if (item.kind === 'venue') return `Venue in ${item.place.name}`
   if (item.kind === 'stall') return `Stall in ${item.place.name}`
   return item.type

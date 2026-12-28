@@ -22,10 +22,15 @@ export function indoorGraph(building) {
     add(a, b, length, length)
     add(b, a, length, length)
   }
-  // Lift and stair nodes on neighbouring floors are linked.
+  // Lift and stair nodes on neighbouring floors are linked. A building with several stairways or lifts
+  // names each one with a shaft id, so only nodes of the same shaft are linked.
   const byConnector = new Map()
-  for (const n of building.nodes) if (n.connector) byConnector.set(n.connector, [...(byConnector.get(n.connector) || []), n])
-  for (const [kind, list] of byConnector) {
+  for (const n of building.nodes) if (n.connector) {
+    const key = `${n.connector}:${n.shaft ?? ''}`
+    byConnector.set(key, [...(byConnector.get(key) || []), n])
+  }
+  for (const [key, list] of byConnector) {
+    const kind = key.split(':')[0]
     list.sort((p, q) => floorIndex.get(p.floor) - floorIndex.get(q.floor))
     for (let i = 1; i < list.length; i++) {
       const cost = CONNECTOR_COST[kind]

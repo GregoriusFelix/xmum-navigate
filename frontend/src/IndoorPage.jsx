@@ -16,13 +16,20 @@ const KIND_CATEGORY = Object.fromEntries(CATEGORIES.flatMap(([key, , , kinds]) =
 const CATEGORY_ICON = Object.fromEntries(CATEGORIES.map(([key, , Icon]) => [key, Icon]));
 const STEP_ICONS = { straight: ArrowUp, left: CornerUpLeft, right: CornerUpRight, lift: ArrowUpDown, stairs: ArrowUpDown, arrive: Flag };
 
-function pickFromUrl(buildings) {
+// Offices store floor 0 for the ground floor; floor plans name it G.
+export const floorLabel = floor => Number(floor) === 0 ? 'Ground floor' : `Floor ${floor}`;
+const floorId = floor => Number(floor) === 0 ? 'G' : String(floor);
+
+function pickFromUrl(buildings, offices) {
   const params = new URLSearchParams(window.location.search);
   const office = params.get('office');
   for (const b of buildings) {
     const room = office && b.rooms.find(r => r.officeId === office);
     if (room) return { placeId: b.placeId, roomId: room.id };
   }
+  // An office not yet linked to a room still shows its building plan, floor and written directions.
+  const listed = office && offices.find(o => o.id === office);
+  if (listed) return { placeId: buildings.some(b => b.placeId === listed.placeId) ? listed.placeId : buildings[0]?.placeId, roomId: null, officeId: listed.id };
   const building = buildings.find(b => b.placeId === params.get('building')) || buildings[0];
   const roomId = params.get('room');
   return { placeId: building?.placeId, roomId: building?.rooms.some(r => r.id === roomId) ? roomId : null };
@@ -39,7 +46,9 @@ function RoomRow({ room, floorName, onPick }) {
 
 export default function IndoorPage({ campus }) {
   const buildings = campus.indoor || [];
-  const [{ placeId, roomId }, setPick] = useState(() => pickFromUrl(buildings));
+  const [{ placeId, roomId, officeId }, setPick] = useState(() => pickFromUrl(buildings, campus.offices || []));
+  const office = officeId && campus.offices.find(o => o.id === officeId);
+  const officePlace = office && campus.places.find(p => p.id === office.placeId);
   const building = buildings.find(b => b.placeId === placeId);
   const room = building?.rooms.find(r => r.id === roomId);
   const starts = building ? [
@@ -47,7 +56,7 @@ export default function IndoorPage({ campus }) {
     ...building.nodes.filter(n => n.connector === 'lift').map(n => ({ id: n.id, floor: n.floor, label: 'Lift' })),
   ] : [];
   const [fromId, setFromId] = useState(starts[0]?.id);
-  const [floor, setFloor] = useState(room?.floor || building?.floors[0].id);
+  const [floor, setFloor] = useState(room?.floor || (office && building?.placeId === office.placeId && building.floors.some(f => f.id === floorId(office.floor)) ? floorId(office.floor) : building?.floors[0].id));
   const [route, setRoute] = useState(null);
   const [routeState, setRouteState] = useState('idle');
   const [navigating, setNavigating] = useState(false);
@@ -174,7 +183,19 @@ export default function IndoorPage({ campus }) {
           : <p className="indoor-empty">No {CATEGORIES.find(c => c[0] === category)[1].toLowerCase()} on this plan yet.</p>}
       </>}
 
-      {!room && !term && !category && <>
+      {!room && !term && !category && office && <div className="indoor-office">
+        <div className="indoor-sheet-title">
+          <h2>{office.name}</h2>
+          <p>{officePlace?.name}, {floorLabel(office.floor)}{office.room ? `, room ${office.room}` : ''}</p>
+        </div>
+        <ol className="indoor-steps office-directions">{office.directions.map(stepText => <li key={stepText}><span>{stepText}</span></li>)}</ol>
+        {building.placeId === office.placeId ? <p className="indoor-hint">The plan shows {building.name}{building.sample ? ' (sample layout)' : ', traced from its evacuation plans, so room positions are approximate'}.</p>
+          : <p className="indoor-hint">No floor plan has been added for {officePlace?.name} yet. Follow the written directions.</p>}
+        <p className="indoor-foot"><a href={`/map?destination=${encodeURIComponent(office.id)}`}><Footprints size={16} aria-hidden="true" />Walk to {officePlace?.name} on the outdoor map</a></p>
+        <button className="button secondary" onClick={() => setPick({ placeId, roomId: null })}>Browse rooms instead</button>
+      </div>}
+
+      {!room && !term && !category && !office && <>
         <div className="indoor-sheet-title">
           <h2>{building.name}</h2>
           {building.sample && <p className="indoor-sample"><Info size={14} aria-hidden="true" /> Sample layout, not the real floor plan</p>}

@@ -7,6 +7,7 @@ import { adminToken, api, destinationDetail, insideCampus } from './api.js';
 import { ViewToggle } from './FeaturePages.jsx';
 import { directions, metres } from './geo.js';
 import Tour, { tourSeen } from './Tour.jsx';
+import { floorLabel } from './IndoorPage.jsx';
 
 const MODES = [['shortest', 'Shortest'], ['scenic', 'Scenic'], ['combined', 'Scenic stop']];
 const CATEGORIES = [['place', 'Buildings', Building2], ['residence', 'Residences', BedDouble], ['office', 'Offices', Briefcase], ['venue', 'Venues', Users], ['stall', 'Food', Utensils]];
@@ -181,7 +182,7 @@ export default function MapPage({ campus }) {
                       <span className="walking-label"><Footprints size={16} aria-hidden="true" /> {testStart ? 'Test start' : 'Your location'}</span>
                     </div>
                     <button className="button primary ar-launch" onClick={openAr}><ScanLine size={18} aria-hidden="true" />AR guide</button>
-                    {selected.kind === 'office' && <p className="route-office">{selected.place.name}, Floor {selected.floor}. <a href={`/offices?office=${encodeURIComponent(selected.id)}`}>See floor plan and directions</a></p>}
+                    {selected.kind === 'office' && <p className="route-office">{selected.place.name}, {floorLabel(selected.floor)}. <a href={`/offices?office=${encodeURIComponent(selected.id)}`}>See floor plan and directions</a></p>}
                   </>}
                 </div>
                 {!message && steps.length > 0 && <details className="route-steps">

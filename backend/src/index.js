@@ -234,7 +234,8 @@ function editCollection(req, res) {
   if (req.params.id && index < 0) return fail(res, 404, 'not_found', 'That entry no longer exists.')
   try {
     if (req.method === 'DELETE') items.splice(index, 1)
-    else if (req.params.id) items[index] = { id: req.params.id, ...clean(req.body) }
+    // Fields the form does not edit (such as an office's room number and source) are kept.
+    else if (req.params.id) items[index] = { ...items[index], ...clean(req.body), id: req.params.id }
     else items.push({ id: `${req.params.collection[0]}${randomBytes(4).toString('hex')}`, ...clean(req.body) })
     save()
     res.json(items)
