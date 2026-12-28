@@ -89,3 +89,13 @@ test('route distances are whole metres', () => {
     assert.ok(Number.isInteger(r.distance) && Number.isInteger(r.extra))
   }
 })
+
+test('a scenic spot can be a destination, and the route ends at the spot', () => {
+  const data = load()
+  const spot = data.spots[0]
+  const goals = destinationGoals(data, spot.id)
+  assert.equal(goals.length, 1)
+  assert.deepEqual(goals[0].end, [spot.lat, spot.lng])
+  const best = routeToNearestGoal(data, { start: START }, goals)
+  assert.ok(best && best.route.distance > 0)
+})

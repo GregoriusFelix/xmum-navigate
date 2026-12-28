@@ -98,9 +98,9 @@ export default function CampusMap({ campus, selected, route, position, accuracy,
         markersRef.current.push({ marker, id: place.id });
       });
       campus.spots.forEach(spot => {
-        const marker = L.marker([spot.lat, spot.lng], { keyboard: false, icon: L.divIcon({ className: 'spot-marker', html: `<button type="button" class="spot-pin">${STAR}</button>`, iconSize: [40, 40], iconAnchor: [20, 20] }) }).addTo(map);
+        const marker = L.marker([spot.lat, spot.lng], { keyboard: false, zIndexOffset: 500, icon: L.divIcon({ className: 'spot-marker', html: `<button type="button" class="spot-pin">${STAR}</button>`, iconSize: [40, 40], iconAnchor: [20, 20] }) }).addTo(map);
         const button = marker.getElement().querySelector('button');
-        button.setAttribute('aria-label', `Route through scenic spot ${spot.name}`);
+        button.setAttribute('aria-label', `Scenic spot ${spot.name}: photos and directions`);
         button.addEventListener('click', event => { event.stopPropagation(); handlers.current.onSpot(spot.id); });
         markersRef.current.push({ marker, id: spot.id });
       });

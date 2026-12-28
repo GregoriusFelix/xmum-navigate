@@ -37,7 +37,12 @@ export function withDestinations(data) {
   const stalls = inPlace(data.stalls, 'stall')
   // Each listed door is its own search result, e.g. "A3 Library (North entrance)".
   const entrances = data.places.flatMap(place => (place.entrances || []).map(door => ({ ...door, name: `${place.name} (${door.name})`, kind: 'entrance', place })))
-  return { ...data, offices, venues, stalls, destinations: [...places, ...entrances, ...offices, ...venues, ...stalls] }
+  // Scenic spots can be searched and routed to as well; their `place` is the spot itself.
+  const spots = (data.spots || []).map(spot => {
+    const coords = [spot.lat, spot.lng]
+    return { ...spot, kind: 'spot', coords, place: { id: spot.id, name: spot.name, coords } }
+  })
+  return { ...data, offices, venues, stalls, destinations: [...places, ...entrances, ...offices, ...venues, ...stalls, ...spots] }
 }
 
 export function destinationDetail(item) {
@@ -45,6 +50,7 @@ export function destinationDetail(item) {
   if (item.kind === 'office') return `${item.place.name}, ${Number(item.floor) === 0 ? 'Ground floor' : `Floor ${item.floor}`}`
   if (item.kind === 'venue') return `Venue in ${item.place.name}`
   if (item.kind === 'stall') return `Stall in ${item.place.name}`
+  if (item.kind === 'spot') return `Scenic spot, rated ${item.score.toFixed(1)} / 5`
   return item.type
 }
 

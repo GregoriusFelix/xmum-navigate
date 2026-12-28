@@ -141,6 +141,9 @@ export function destinationGoals(data, id) {
     const entrance = place.entrances?.find(e => e.id === id)
     if (entrance) return [door(entrance)]
   }
+  // A scenic spot is a point on the map, so the route ends at the spot itself.
+  const spot = data.spots?.find(s => s.id === id)
+  if (spot) return [{ node: nearestNode(coords, [spot.lat, spot.lng]), end: [spot.lat, spot.lng] }]
   const item = [...data.places, ...data.offices, ...data.venues, ...data.stalls].find(entry => entry.id === id)
   const place = item && (item.node ? item : data.places.find(p => p.id === item.placeId))
   if (!place) return []

@@ -1142,45 +1142,80 @@
       "name": "In Front of LY3",
       "lat": 2.833694,
       "lng": 101.7035,
-      "photo": "/images/campus.jpg",
+      "photo": "/images/spots/k1-noon.jpg",
       "score": 4.25,
-      "source": "Mean of the survey photo ratings (31 responses, 28/12/2026); preliminary until the survey closes"
+      "source": "Mean of the survey photo ratings (31 responses; survey closed 28/12/2026). Photos taken by the author.",
+      "photos": {
+        "morning": "/images/spots/k1-morning.jpg",
+        "noon": "/images/spots/k1-noon.jpg",
+        "night": "/images/spots/k1-night.jpg"
+      },
+      "description": "A lawn above the lake, facing the main academic buildings from A1 to A5 covered with trees. At night the buildings are lit up in warm and blue lights.",
+      "respondents": 31
     },
     {
       "id": "k2",
       "name": "Music Island",
       "lat": 2.833333,
       "lng": 101.702833,
-      "photo": "/images/walkway.jpg",
+      "photo": "/images/spots/k2-noon.jpg",
       "score": 4.38,
-      "source": "Mean of the survey photo ratings (31 responses, 28/12/2026); preliminary until the survey closes"
+      "source": "Mean of the survey photo ratings (31 responses; survey closed 28/12/2026). Photos taken by the author.",
+      "photos": {
+        "morning": "/images/spots/k2-morning.jpg",
+        "noon": "/images/spots/k2-noon.jpg",
+        "night": "/images/spots/k2-night.jpg"
+      },
+      "description": "An open-air stage with a red, shell roof at the edge of the lake, surrounded by grass seating area. At night coloured lights shine around the stage and on the water. There is also \"Lake Front Cafe\" inside the Music Island",
+      "respondents": 31
     },
     {
       "id": "k3",
       "name": "Tan Kah Kee Statue",
       "lat": 2.829722,
       "lng": 101.704028,
-      "photo": "/images/library.jpg",
+      "photo": "/images/spots/k3-noon.jpg",
       "score": 4.04,
-      "source": "Mean of the survey photo ratings (31 responses, 28/12/2026); preliminary until the survey closes"
+      "source": "Mean of the survey photo ratings (31 responses; survey closed 28/12/2026). Photos taken by the author.",
+      "photos": {
+        "morning": "/images/spots/k3-morning.jpg",
+        "noon": "/images/spots/k3-noon.jpg",
+        "night": "/images/spots/k3-night.jpg"
+      },
+      "description": "The statue of Tan Kah Kee, the founder of Xiamen University, stands in the middle of a wide lawn between the main buildings. At night the buildings and the steps around the lawn are lit up.",
+      "respondents": 31
     },
     {
       "id": "k4",
       "name": "Dormitory View",
       "lat": 2.831917,
       "lng": 101.706028,
-      "photo": "/images/campus.jpg",
+      "photo": "/images/spots/k4-noon.jpg",
       "score": 4.0,
-      "source": "Mean of the survey photo ratings (31 responses, 28/12/2026); preliminary until the survey closes"
+      "source": "Mean of the survey photo ratings (31 responses; survey closed 28/12/2026). Photos taken by the author.",
+      "photos": {
+        "morning": "/images/spots/k4-morning.jpg",
+        "noon": "/images/spots/k4-noon.jpg",
+        "night": "/images/spots/k4-night.jpg"
+      },
+      "description": "A view across the lake to the student residence towers and the red bridge. On calm days the towers are reflected in the water, and at night the bridge is lit.",
+      "respondents": 31
     },
     {
       "id": "k5",
       "name": "Lake View",
       "lat": 2.832361,
       "lng": 101.705944,
-      "photo": "/images/walkway.jpg",
+      "photo": "/images/spots/k5-noon.jpg",
       "score": 3.82,
-      "source": "Mean of the survey photo ratings (31 responses, 28/12/2026); preliminary until the survey closes"
+      "source": "Mean of the survey photo ratings (31 responses; survey closed 28/12/2026). Photos taken by the author.",
+      "photos": {
+        "morning": "/images/spots/k5-morning.jpg",
+        "noon": "/images/spots/k5-noon.jpg",
+        "night": "/images/spots/k5-night.jpg"
+      },
+      "description": "A view towards the lake under a large shady tree, looking along the lake towards the red bridge and the buildings beyond. At night the bridge lights are reflected in the water.",
+      "respondents": 31
     }
   ],
   "nodes": {

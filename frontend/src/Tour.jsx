@@ -11,7 +11,7 @@ const STEPS = [
   { target: '.map-search', title: 'Search for a place', text: 'Type a building, office, venue or food stall. Each result shows how far away it is. Tap one to get a walking route.' },
   { target: '.category-grid, .map-chips', title: 'Browse by type', text: 'Not sure of the name? Pick Buildings, Residences, Offices, Venues or Food to see everything of that kind.' },
   { target: '.map-pin:not(.is-small)', pad: 10, title: 'Tap a building on the map', text: 'Each circle is a building. Tapping one plans a route there from where you are.' },
-  { target: '.spot-pin', pad: 10, title: 'Scenic spots', text: 'Stars mark scenic places. Tap a star to walk past it on the way to your destination.' },
+  { target: '.spot-pin', pad: 10, title: 'Scenic spots', text: 'Stars mark scenic places rated by XMUM students. Tap one to see photos by time of day, get directions, or stop there on the way to your destination.' },
   { target: '.route-sheet', title: 'Your route', text: 'After you choose a place, this panel shows the walking time, three route types (Shortest, Scenic, Scenic stop), and step-by-step directions.' },
   { target: '.locate-fab', pad: 6, title: 'Find yourself', text: 'Centres the map on your location. Routing works when you are on campus and location is allowed.' },
   { target: '.map-layers .icon-button', pad: 6, title: 'Outdoor or indoor', text: 'Switch between this outdoor map and indoor floor plans for offices.' },

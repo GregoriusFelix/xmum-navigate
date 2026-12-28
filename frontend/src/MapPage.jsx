@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, Users, Utensils } from 'lucide-react';
+import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, Star, Users, Utensils, X } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
 import { requestCompass } from './ARGuide.jsx';
 import MapSearch from './MapSearch.jsx';
@@ -29,6 +29,7 @@ export default function MapPage({ campus }) {
   const [category, setCategory] = useState('place');
   const [mode, setMode] = useState('shortest');
   const [spotId, setSpotId] = useState(campus.spots[0]?.id);
+  const [spotCard, setSpotCard] = useState(null);
   const [gps, setGps] = useState({ status: 'locating' });
   const [testStart, setTestStart] = useState(null);
   const [picking, setPicking] = useState(false);
@@ -107,7 +108,7 @@ export default function MapPage({ campus }) {
   useLayoutEffect(() => {
     const element = sheet.current;
     if (!element) return;
-    const measure = () => setCollapseBy(Math.max(0, element.offsetHeight - sheetContent.current.offsetTop));
+    const measure = () => { if (sheetContent.current) setCollapseBy(Math.max(0, element.offsetHeight - sheetContent.current.offsetTop)); };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
@@ -155,11 +156,15 @@ export default function MapPage({ campus }) {
       <div className="hero-map">
         <CampusMap campus={campus} selected={selected} route={route} position={gps.coords} accuracy={gps.accuracy} testStart={testStart} spotId={via}
           onMap={instance => { map.current = instance; }}
-          onSelect={setDestination} onSpot={id => { setSpotId(id); setMode('combined'); }}
+          onSelect={setDestination} onSpot={id => { setSpotCard(id); setExpanded(true); }}
           onPick={picking ? at => { setTestStart(at); setPicking(false); } : undefined}>
           <div ref={sheet} className={`route-sheet${dragY !== null ? ' is-dragging' : ''}`} style={{ '--sheet-y': `${dragY ?? (expanded ? 0 : collapseBy)}px` }}>
             <button className="locate-fab" aria-label="Show my location" disabled={!gps.coords} onClick={() => { requestCompass(); map.current?.setView(gps.coords, 18); }}><LocateFixed size={24} aria-hidden="true" /></button>
             <button className="sheet-handle" aria-label={expanded ? 'Collapse panel' : 'Expand panel'} aria-expanded={expanded} {...dragProps} onClick={() => { if (dragged.current) dragged.current = false; else setExpanded(!expanded); }}><span /></button>
+            {spotCard ? <SpotCard key={spotCard} spot={campus.spots.find(item => item.id === spotCard)} canStop={Boolean(selected) && selected.kind !== 'spot'}
+              onClose={() => setSpotCard(null)}
+              onDirections={() => { setDestination(campus.destinations.find(item => item.id === spotCard)); setSpotCard(null); }}
+              onStop={() => { setSpotId(spotCard); setMode('combined'); setSpotCard(null); }} /> : <>
             <div className="route-sheet-top" {...dragProps}>
               <div>{selected ? <><Footprints size={18} aria-hidden="true" /><strong>{selected.name}</strong></> : <h2 className="explore-title">Explore XMUM</h2>}</div>
               <div>
@@ -208,10 +213,40 @@ export default function MapPage({ campus }) {
                   </button>)}
                 </div>
               </>}
-            </div>          </div>
+            </div></>}
+          </div>
         </CampusMap>
       </div>
     </div>
     {tourOpen && <Tour onClose={() => setTourOpen(false)} />}
   </section>;
+}
+
+const TIMES = [['morning', 'Morning'], ['noon', 'Noon'], ['night', 'Night']];
+const timeNow = () => { const h = new Date().getHours(); return h >= 6 && h < 11 ? 'morning' : h >= 11 && h < 19 ? 'noon' : 'night'; };
+
+// Opens when a star is tapped: the spot's photos by time of day, its survey rating, a short description and the route buttons.
+function SpotCard({ spot, canStop, onClose, onDirections, onStop }) {
+  const photos = spot?.photos || {};
+  const times = TIMES.filter(([key]) => photos[key]);
+  const [time, setTime] = useState(() => (photos[timeNow()] ? timeNow() : times[0]?.[0]));
+  if (!spot) return null;
+  return <div className="spot-card" role="dialog" aria-label={spot.name}>
+    <div className="spot-card-head">
+      <h2>{spot.name}</h2>
+      <button className="icon-button" aria-label="Close" onClick={onClose}><X size={18} aria-hidden="true" /></button>
+    </div>
+    <p className="spot-card-score"><Star size={16} aria-hidden="true" fill="currentColor" /> <strong>{spot.score.toFixed(2)}</strong> / 5 scenery rating{spot.respondents ? ` from ${spot.respondents} survey respondents` : ''}</p>
+    <div className="spot-card-actions">
+      <button className="button primary" onClick={onDirections}><Navigation size={18} aria-hidden="true" /> Directions</button>
+      {canStop && <button className="button secondary" onClick={onStop}><Footprints size={18} aria-hidden="true" /> Stop here on the way</button>}
+    </div>
+    <div className="spot-card-photo">
+      {photos[time] ? <img src={photos[time]} alt={`${spot.name} in the ${time === 'noon' ? 'afternoon' : time}`} /> : spot.photo && <img src={spot.photo} alt={spot.name} />}
+    </div>
+    {times.length > 1 && <div className="spot-card-times" role="group" aria-label="Time of day">
+      {times.map(([key, name]) => <button key={key} aria-pressed={time === key} onClick={() => setTime(key)}>{name}</button>)}
+    </div>}
+    {spot.description && <p className="spot-card-text">{spot.description}</p>}
+  </div>;
 }

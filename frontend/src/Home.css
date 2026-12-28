@@ -494,3 +494,18 @@ select { appearance: none; display: block; width: 100%; min-height: 56px; paddin
 .you-cone { position: absolute; inset: 0; display: none; border-radius: 50%; transform: rotate(var(--heading, 0deg)); background: conic-gradient(from -35deg, rgb(37 99 235 / 0%), rgb(37 99 235 / 75%) 35deg, rgb(37 99 235 / 0%) 70deg, transparent 70deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); }
 .you-marker.has-heading .you-cone { display: block; }
 .you-accuracy { fill: rgb(37 99 235); fill-opacity: 0.1; stroke: rgb(37 99 235); stroke-opacity: 0.35; }
+/* Scenic spot card, opened by tapping a star on the map. */
+.spot-card { display: grid; grid-auto-rows: max-content; gap: 10px; padding: 12px 0 4px; max-height: calc(100dvh - 330px); overflow-y: auto; overscroll-behavior: contain; }
+.spot-card-photo { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-paper-2); }
+.spot-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.spot-card-times { display: flex; gap: 6px; }
+.spot-card-times button { flex: 1; padding: 8px 0; border-radius: 999px; border: 1px solid var(--color-field-edge); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.spot-card-times button[aria-pressed="true"] { background: var(--color-primary); border-color: transparent; color: var(--color-white); }
+.spot-card h2 { margin: 0; font-size: 1.35rem; }
+.spot-card-score { margin: 0; color: var(--color-muted); }
+.spot-card-score svg { display: inline-block; color: var(--color-accent-gold); vertical-align: -2px; }
+.spot-card-score strong { color: var(--color-ink); }
+.spot-card-text { margin: 0; line-height: 1.5; }
+.spot-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.spot-card-actions .button { display: inline-flex; align-items: center; gap: 6px; }
