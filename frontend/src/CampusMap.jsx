@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Compass, Info, Minus, Plus } from 'lucide-react';
+import { headingFrom } from './ARGuide.jsx';
 
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>';
 
@@ -40,7 +41,7 @@ export function roundCorners(points, radius = 4) {
   return out;
 }
 
-export default function CampusMap({ campus, selected, route, position, testStart, spotId, onMap, onSelect, onSpot, onPick, children }) {
+export default function CampusMap({ campus, selected, route, position, accuracy, testStart, spotId, onMap, onSelect, onSpot, onPick, children }) {
   const element = useRef(null);
   const mapRef = useRef(null);
   const layers = useRef({});
@@ -139,10 +140,41 @@ export default function CampusMap({ campus, selected, route, position, testStart
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !window.L) return;
-    if (!position) { layers.current.position?.remove(); delete layers.current.position; return; }
+    const L = window.L;
+    if (!position) {
+      layers.current.position?.remove(); layers.current.accuracy?.remove();
+      delete layers.current.position; delete layers.current.accuracy;
+      return;
+    }
+    // A faint circle shows how far off the GPS fix may be (capped so a poor fix does not cover the campus).
+    const radius = Math.min(accuracy || 0, 100);
+    if (layers.current.accuracy) layers.current.accuracy.setLatLng(position).setRadius(radius);
+    else if (radius) layers.current.accuracy = L.circle(position, { radius, interactive: false, className: 'you-accuracy', weight: 1 }).addTo(map);
     if (layers.current.position) layers.current.position.setLatLng(position);
-    else layers.current.position = window.L.marker(position, { interactive: false, keyboard: false, icon: window.L.divIcon({ className: 'you-dot', html: '', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(map);
-  }, [position?.join(), status]);
+    else layers.current.position = L.marker(position, { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: 'you-marker', html: '<span class="you-cone"></span><span class="you-dot"></span>', iconSize: [120, 120], iconAnchor: [60, 60] }) }).addTo(map);
+  }, [position?.join(), accuracy, status]);
+
+  // The faded cone shows which way the phone faces, from its compass. It stays hidden until the compass reports.
+  useEffect(() => {
+    const kind = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+    let frame = 0;
+    let last = null;
+    const onTurn = event => {
+      const heading = headingFrom(event);
+      if (heading == null) return;
+      last = heading;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const marker = layers.current.position?.getElement();
+        if (!marker) return;
+        marker.style.setProperty('--heading', `${last}deg`);
+        marker.classList.add('has-heading');
+      });
+    };
+    window.addEventListener(kind, onTurn);
+    return () => { window.removeEventListener(kind, onTurn); cancelAnimationFrame(frame); };
+  }, []);
 
   // Fit the map once per asked-for route; later updates of the same route (new start while walking) leave the view alone.
   const fitted = useRef(null);

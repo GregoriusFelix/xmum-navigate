@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, ScanLine, Users, Utensils } from 'lucide-react';
+import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, Users, Utensils } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
-import ARGuide, { requestCompass } from './ARGuide.jsx';
+import { requestCompass } from './ARGuide.jsx';
 import MapSearch from './MapSearch.jsx';
 import { adminToken, api, destinationDetail, insideCampus } from './api.js';
 import { ViewToggle } from './FeaturePages.jsx';
@@ -16,7 +16,7 @@ const LOCATION_MESSAGES = {
   locating: 'Finding your location…',
   denied: 'Routing needs your location. Allow location for this site in your browser settings (the icon beside the address), then reload the page.',
   unavailable: 'Your location is unavailable, and routing needs it. Check that GPS is switched on.',
-  'off-campus': 'Routing works only on campus',
+  'off-campus': 'Routing works only on campus. You can still search and browse places; walking routes start once you are on campus.',
 };
 const ROUTE_ERRORS = {
   no_route: 'No open path reaches this destination right now.',
@@ -43,10 +43,8 @@ export default function MapPage({ campus }) {
   const [collapseBy, setCollapseBy] = useState(0);
   const [dragY, setDragY] = useState(null);
   const [layersOpen, setLayersOpen] = useState(false);
-  const [arOpen, setArOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const map = useRef(null);
-  const openAr = async () => { await requestCompass(); setArOpen(true); };
 
   // First visit: the tour starts once the map has drawn its building pins, so it can point at them.
   useEffect(() => {
@@ -61,7 +59,7 @@ export default function MapPage({ campus }) {
   useEffect(() => {
     if (!navigator.geolocation) { setGps({ status: 'unavailable' }); return; }
     const watch = navigator.geolocation.watchPosition(
-      at => setGps({ status: 'ok', coords: [at.coords.latitude, at.coords.longitude] }),
+      at => setGps({ status: 'ok', coords: [at.coords.latitude, at.coords.longitude], accuracy: at.coords.accuracy }),
       error => setGps({ status: error.code === error.PERMISSION_DENIED ? 'denied' : 'unavailable' }),
       { enableHighAccuracy: true, maximumAge: 5000 },
     );
@@ -153,12 +151,12 @@ export default function MapPage({ campus }) {
         {layersOpen && <ViewToggle officeId={selected?.kind === 'office' ? selected.id : undefined} />}
       </div>
       <div className="hero-map">
-        <CampusMap campus={campus} selected={selected} route={route} position={gps.coords} testStart={testStart} spotId={via}
+        <CampusMap campus={campus} selected={selected} route={route} position={gps.coords} accuracy={gps.accuracy} testStart={testStart} spotId={via}
           onMap={instance => { map.current = instance; }}
           onSelect={setDestination} onSpot={id => { setSpotId(id); setMode('combined'); }}
           onPick={picking ? at => { setTestStart(at); setPicking(false); } : undefined}>
           <div ref={sheet} className={`route-sheet${dragY !== null ? ' is-dragging' : ''}`} style={{ '--sheet-y': `${dragY ?? (expanded ? 0 : collapseBy)}px` }}>
-            <button className="locate-fab" aria-label="Show my location" disabled={!gps.coords} onClick={() => map.current?.setView(gps.coords, 18)}><LocateFixed size={24} aria-hidden="true" /></button>
+            <button className="locate-fab" aria-label="Show my location" disabled={!gps.coords} onClick={() => { requestCompass(); map.current?.setView(gps.coords, 18); }}><LocateFixed size={24} aria-hidden="true" /></button>
             <button className="sheet-handle" aria-label={expanded ? 'Collapse panel' : 'Expand panel'} aria-expanded={expanded} {...dragProps} onClick={() => { if (dragged.current) dragged.current = false; else setExpanded(!expanded); }}><span /></button>
             <div className="route-sheet-top" {...dragProps}>
               <div>{selected ? <><Footprints size={18} aria-hidden="true" /><strong>{selected.name}</strong></> : <h2 className="explore-title">Explore XMUM</h2>}</div>
@@ -182,10 +180,10 @@ export default function MapPage({ campus }) {
                   {message ? <p className="empty-route">{message}</p> : <>
                     <div className="route-stats">
                       <div><strong>{route.minutes}<small> min</small></strong><span>Walking time</span></div>
-                      <div><strong>{route.distance}<small> m</small></strong><span>{mode === 'shortest' ? 'Distance' : `+${route.extra} m vs shortest`}</span></div>
+                      <div><strong>{route.distance}<small> m</small></strong><span>{mode === 'shortest' ? 'Distance' : route.extra ? `+${route.extra} m vs shortest` : 'Same as shortest'}</span></div>
                       <span className="walking-label"><Footprints size={16} aria-hidden="true" /> {testStart ? 'Test start' : 'Your location'}</span>
                     </div>
-                    <button className="button primary ar-launch" onClick={openAr}><ScanLine size={18} aria-hidden="true" />AR guide</button>
+                    {mode !== 'shortest' && !route.extra && <p className="route-office">{mode === 'scenic' ? 'The shortest route already passes the best-rated spots nearby, so the scenic route is the same.' : 'This stop is already on your shortest route, so it adds no extra walking.'}</p>}
                     {selected.kind === 'office' && <p className="route-office">{selected.place.name}, {floorLabel(selected.floor)}. <a href={`/offices?office=${encodeURIComponent(selected.id)}`}>See floor plan and directions</a></p>}
                   </>}
                 </div>
@@ -213,6 +211,5 @@ export default function MapPage({ campus }) {
       </div>
     </div>
     {tourOpen && <Tour onClose={() => setTourOpen(false)} />}
-    {arOpen && selected && <ARGuide route={route} position={start} destination={selected} onClose={() => setArOpen(false)} />}
   </section>;
 }

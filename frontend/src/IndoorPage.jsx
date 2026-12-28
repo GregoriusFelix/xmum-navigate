@@ -104,7 +104,11 @@ export default function IndoorPage({ campus }) {
   const remaining = route ? route.steps.slice(stepIndex).reduce((sum, s) => sum + s.metres, 0) : 0;
   const term = query.trim().toLowerCase();
   const searchable = building.rooms.filter(r => r.kind !== 'lobby');
-  const results = term ? searchable.filter(r => r.name.toLowerCase().includes(term)) : [];
+  // Office names are searched too, so "student affairs" finds the office even before its room is labelled.
+  const officeName = id => (campus.offices || []).find(o => o.id === id)?.name.toLowerCase() || '';
+  const results = term ? searchable.filter(r => r.name.toLowerCase().includes(term) || (r.officeId && officeName(r.officeId).includes(term))) : [];
+  const officeHits = term ? (campus.offices || []).filter(o => o.placeId === building.placeId && o.name.toLowerCase().includes(term) && !results.some(r => r.officeId === o.id)) : [];
+  const hits = results.length + officeHits.length;
   const listed = category ? searchable.filter(r => KIND_CATEGORY[r.kind] === category) : [];
   const StepIcon = step ? STEP_ICONS[step.kind] : ArrowUp;
   const last = route && stepIndex === route.steps.length - 1;
@@ -167,8 +171,13 @@ export default function IndoorPage({ campus }) {
 
     <div className={`indoor-sheet${navigating ? ' is-navigating' : ''}`}>
       {!room && term && <>
-        <p className="indoor-sheet-label" role="status">{results.length ? `${results.length} ${results.length === 1 ? 'room' : 'rooms'} in ${building.name}` : `No rooms in ${building.name} match "${query.trim()}". Try an office name or a room number.`}</p>
-        <ul className="indoor-list">{results.map(r => <RoomRow key={r.id} room={r} floorName={floorName} onPick={choose} />)}</ul>
+        <p className="indoor-sheet-label" role="status">{hits ? `${hits} ${hits === 1 ? 'result' : 'results'} in ${building.name}` : `No rooms in ${building.name} match "${query.trim()}". Try an office name or a room number.`}</p>
+        <ul className="indoor-list">{results.map(r => <RoomRow key={r.id} room={r} floorName={floorName} onPick={choose} />)}
+          {officeHits.map(o => <li key={o.id}><button className="indoor-row" onClick={() => { setPick({ placeId, roomId: null, officeId: o.id }); setFloor(floorId(o.floor)); setQuery(''); }}>
+            <span className="indoor-row-icon" data-indoor="office"><Briefcase size={18} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span><strong>{o.name}</strong><small>{floorLabel(o.floor)}{o.room ? `, room ${o.room}` : ''}</small></span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button></li>)}</ul>
       </>}
 
       {!room && !term && category && <>

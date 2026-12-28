@@ -11,7 +11,7 @@ const OFF_ROUTE_M = 25;
 const FOV = 60; // Rough horizontal field of view of a phone's main camera held upright.
 
 // Heading of the rear camera. Upright phones use the camera axis; flat phones use the top edge.
-function headingFrom(event) {
+export function headingFrom(event) {
   if (typeof event.webkitCompassHeading === 'number') return event.webkitCompassHeading;
   if (event.alpha == null || !(event.absolute || event.type === 'deviceorientationabsolute')) return null;
   const [a, b, g] = [rad(event.alpha), rad(event.beta || 0), rad(event.gamma || 0)];
