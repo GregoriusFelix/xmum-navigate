@@ -122,8 +122,8 @@ legend { padding: 0; margin-bottom: 8px; font-size: var(--text-sm); font-weight:
 .map-chips button[aria-pressed='true'] { background: var(--color-dark-paper); color: var(--color-dark-ink); }
 .map-layers { position: absolute; z-index: 680; top: calc(124px + env(safe-area-inset-top, 0px)); right: 12px; display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; }
 .map-layers > .icon-button { background: var(--color-paper); box-shadow: var(--shadow-float); }
-.map-shell .map-page .view-toggle { position: static; transform: none; gap: 8px; padding: 0; background: none; box-shadow: none; }
-.map-shell .view-toggle a { min-height: 40px; padding: 0 16px; background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-float); }
+.map-shell .map-page .view-toggle, .indoor-layers .view-toggle { position: static; transform: none; gap: 2px; padding: 3px; background: var(--color-paper); box-shadow: var(--shadow-float); }
+.map-shell .view-toggle a { min-height: 38px; padding: 0 14px; background: none; color: var(--color-ink); box-shadow: none; }
 .map-shell .view-toggle a[aria-current='page'] { background: var(--color-dark-paper); color: var(--color-dark-ink); }
 .map-shell .map-page .map-controls { top: calc(184px + env(safe-area-inset-top, 0px)); bottom: auto; right: 12px; }
 .map-shell .map-page .map-status { top: calc(124px + env(safe-area-inset-top, 0px)); left: 12px; right: 72px; }

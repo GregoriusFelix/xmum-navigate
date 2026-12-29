@@ -160,12 +160,66 @@ export function routeToNearestGoal(data, request, goals) {
   return best
 }
 
+// The user's position is joined to the nearest point on the nearest open path, not to the nearest junction.
+// Joining to a junction could send the user back along the path first, when the path right beside them
+// already leads the right way. The path is split at that point and the start is linked to both of its ends.
+export function snapToPath(data, point) {
+  const [lat0, lng0] = point
+  const kx = 111320 * Math.cos(lat0 * Math.PI / 180)
+  const xy = ([lat, lng]) => [(lng - lng0) * kx, (lat - lat0) * 111320]
+  let best = null
+  data.paths.features.forEach(feature => {
+    if (feature.properties.is_closed) return
+    const line = feature.geometry.coordinates.map(([lng, lat]) => [lat, lng])
+    for (let i = 0; i < line.length - 1; i++) {
+      const [ax, ay] = xy(line[i])
+      const [bx, by] = xy(line[i + 1])
+      const dx = bx - ax, dy = by - ay
+      const t = dx || dy ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) : 0
+      const d = Math.hypot(ax + t * dx, ay + t * dy)
+      if (!best || d < best.d) {
+        const at = [line[i][0] + t * (line[i + 1][0] - line[i][0]), line[i][1] + t * (line[i + 1][1] - line[i][1])]
+        best = { d, at, path: feature.properties, toSource: [at, ...line.slice(0, i + 1).reverse()], toTarget: [at, ...line.slice(i + 1)] }
+      }
+    }
+  })
+  return best
+}
+
+const lineLength = line => line.slice(1).reduce((sum, at, i) => sum + haversine(line[i], at), 0)
+
+// Adds the split start to a graph built by buildGraph, as the node id START.
+function attachStart(graph, snap, scenic, coords, data) {
+  const total = lineLength(snap.toSource) + lineLength(snap.toTarget) || 1
+  const cost = scenic ? scenicCost(snap.path, coords, data) : snap.path.length_m
+  const edge = (to, line) => {
+    const share = lineLength(line) / total
+    return { to, cost: cost * share, length: snap.path.length_m * share, line }
+  }
+  graph.set(START, [edge(snap.path.source_node, snap.toSource), edge(snap.path.target_node, snap.toTarget)])
+  return graph
+}
+const START = '__start'
+
 // mode: shortest | scenic | combined (start -> scenic spot -> destination).
 // Returns null when no open route exists.
-export function findRoute(data, { start, goalNode, end, mode = 'shortest', spotId, algorithm = data.settings.algorithm }) {
+// Both ways of joining the user to the network are tried, and the shorter walk is kept: onto the path beside
+// the user (no doubling back) or across to the nearest junction (better when that junction is the way to go).
+export function findRoute(data, request) {
+  const routes = [routeFrom(data, request, true), routeFrom(data, request, false)].filter(Boolean)
+  return routes.sort((a, b) => a.distance - b.distance)[0] || null
+}
+
+function routeFrom(data, { start, goalNode, end, mode = 'shortest', spotId, algorithm = data.settings.algorithm }, onPath) {
   const coords = nodeCoords(data)
-  const lengthGraph = buildGraph(data, coords)
-  const startNode = nearestNode(coords, start)
+  const snap = onPath ? snapToPath(data, start) : null
+  const graphFor = scenic => {
+    const graph = buildGraph(data, coords, scenic)
+    return snap ? attachStart(graph, snap, scenic, coords, data) : graph
+  }
+  if (snap) coords.set(START, snap.at)
+  const lengthGraph = graphFor(false)
+  const startNode = snap ? START : nearestNode(coords, start)
   const run = (graph, from, to, name = algorithm) => from === to ? { edges: [], cost: 0, visited: 1 } : ALGORITHMS[name](graph, from, to, coords)
 
   const began = performance.now()
@@ -176,13 +230,13 @@ export function findRoute(data, { start, goalNode, end, mode = 'shortest', spotI
     const via = nearestNode(coords, [spot.lat, spot.lng])
     legs = [run(lengthGraph, startNode, via), run(lengthGraph, via, goalNode)]
   } else {
-    legs = [run(mode === 'scenic' ? buildGraph(data, coords, true) : lengthGraph, startNode, goalNode)]
+    legs = [run(mode === 'scenic' ? graphFor(true) : lengthGraph, startNode, goalNode)]
   }
   const ms = performance.now() - began
   if (legs.includes(null)) return null
 
   const edges = legs.flatMap(leg => leg.edges)
-  // The walk from the user's position onto the nearest path junction counts too, so the line starts at the user.
+  // The walk from the user's position onto the path counts too, so the line starts at the user.
   const lead = Math.round(haversine(start, coords.get(startNode)))
   // Likewise the last steps from the path junction to the entrance door.
   const tail = end ? Math.round(haversine(coords.get(goalNode), end)) : 0

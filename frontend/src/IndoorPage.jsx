@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowUp, ArrowUpDown, Bath, BookOpen, Briefcase, ChevronLeft, ChevronRight, CornerUpLeft, CornerUpRight, DoorOpen, Flag, Footprints, Info, Layers, List, Navigation, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowUpDown, Bath, BookOpen, Briefcase, ChevronLeft, ChevronRight, CornerUpLeft, CornerUpRight, DoorOpen, Flag, Footprints, Info, List, Navigation, Search, X } from 'lucide-react';
 import IndoorMap from './IndoorMap.jsx';
 import { api } from './api.js';
 import { ViewToggle } from './FeaturePages.jsx';
@@ -64,7 +64,6 @@ export default function IndoorPage({ campus }) {
   const [showSteps, setShowSteps] = useState(false);
   const [category, setCategory] = useState(null);
   const [query, setQuery] = useState('');
-  const [layersOpen, setLayersOpen] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const floorName = id => building?.floors.find(f => f.id === id)?.name || '';
 
@@ -156,8 +155,7 @@ export default function IndoorPage({ campus }) {
             {buildings.map(b => <button key={b.placeId} aria-pressed={b.placeId === placeId} onClick={() => switchBuilding(b)}>{b.name}</button>)}
           </div>
           <div className="indoor-layers">
-            <button className="icon-button" aria-label="Outdoor or indoor map" aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}><Layers size={20} aria-hidden="true" /></button>
-            {layersOpen && <ViewToggle indoor />}
+            <ViewToggle indoor />
           </div>
         </div>
       </div>}

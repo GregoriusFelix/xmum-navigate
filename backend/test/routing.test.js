@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { astar, buildGraph, destinationGoals, dijkstra, findRoute, insidePolygon, nodeCoords, routeToNearestGoal, WALK_SPEED_MS } from '../src/routing.js'
+import { astar, buildGraph, destinationGoals, dijkstra, findRoute, insidePolygon, nodeCoords, routeToNearestGoal, WALK_SPEED_MS, snapToPath, haversine } from '../src/routing.js'
 import { recommendVenues } from '../src/venues.js'
 
 const load = () => JSON.parse(readFileSync(new URL('../data/campus.sample.json', import.meta.url), 'utf8'))
@@ -98,4 +98,16 @@ test('a scenic spot can be a destination, and the route ends at the spot', () =>
   assert.deepEqual(goals[0].end, [spot.lat, spot.lng])
   const best = routeToNearestGoal(data, { start: START }, goals)
   assert.ok(best && best.route.distance > 0)
+})
+
+test('a start beside a path joins that path instead of walking back to a junction', () => {
+  const data = load()
+  const feature = data.paths.features.find(f => f.properties.type === 'walkway' && f.geometry.coordinates.length >= 2)
+  const [[lng1, lat1], [lng2, lat2]] = feature.geometry.coordinates
+  const start = [(lat1 + lat2) / 2, (lng1 + lng2) / 2]
+  const snap = snapToPath(data, start)
+  assert.ok(snap.d < 1)
+  const route = findRoute(data, { start, goalNode: data.places[0].node })
+  assert.ok(route)
+  assert.ok(haversine(route.points[0], route.points[1]) < 25)
 })

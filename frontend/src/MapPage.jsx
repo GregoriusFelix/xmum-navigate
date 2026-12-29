@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, Layers, LocateFixed, Navigation, RotateCcw, Star, Users, Utensils, X } from 'lucide-react';
+import { ArrowUp, BedDouble, CircleHelp, Briefcase, Building2, CornerUpLeft, CornerUpRight, Flag, Footprints, LocateFixed, Navigation, RotateCcw, Star, Users, Utensils, X } from 'lucide-react';
 import CampusMap from './CampusMap.jsx';
 import { requestCompass } from './ARGuide.jsx';
 import MapSearch from './MapSearch.jsx';
@@ -43,7 +43,6 @@ export default function MapPage({ campus }) {
   const dragged = useRef(false);
   const [collapseBy, setCollapseBy] = useState(0);
   const [dragY, setDragY] = useState(null);
-  const [layersOpen, setLayersOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const map = useRef(null);
 
@@ -149,9 +148,9 @@ export default function MapPage({ campus }) {
     <div className="map-workspace">
       <MapSearch destinations={campus.destinations} selected={selected} position={start} onSelect={setDestination} onClear={() => setDestination(null)} />
       <div className="map-chips" role="group" aria-label="Browse by type">{categoryButtons}</div>
+      {/* Outdoor and indoor are always on screen, so people see both options without opening a menu. */}
       <div className="map-layers">
-        <button className="icon-button" aria-label="Outdoor or indoor map" aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}><Layers size={20} aria-hidden="true" /></button>
-        {layersOpen && <ViewToggle officeId={selected?.kind === 'office' ? selected.id : undefined} />}
+        <ViewToggle officeId={selected?.kind === 'office' ? selected.id : undefined} />
       </div>
       <div className="hero-map">
         <CampusMap campus={campus} selected={selected} route={route} position={gps.coords} accuracy={gps.accuracy} testStart={testStart} spotId={via}
