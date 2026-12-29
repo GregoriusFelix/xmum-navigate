@@ -464,7 +464,7 @@ select { appearance: none; display: block; width: 100%; min-height: 56px; paddin
   .map-page .map-status { top: 92px; left: 12px; right: 76px; }
   .map-page .map-disclaimer { position: absolute; left: 12px; right: 12px; bottom: 4px; font-size: 10px; padding: 2px 4px; }
 }
-.hide-small-pins .campus-marker:not(.is-selected):has(.is-small) { display: none; }
+
 
 /* AR guide: a full-screen camera view with a route arrow on the ground ahead. Panels sit over live video in both themes. */
 .ar-launch { width: 100%; margin-top: var(--space-md); }
@@ -509,3 +509,17 @@ select { appearance: none; display: block; width: 100%; min-height: 56px; paddin
 .spot-card-text { margin: 0; line-height: 1.5; }
 .spot-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .spot-card-actions .button { display: inline-flex; align-items: center; gap: 6px; }
+/* Campus walkways from the GPS-recorded dataset, drawn over the basemap. */
+.walkway-casing { stroke: var(--map-marker); stroke-opacity: 0.18; fill: none; }
+.walkway-line { stroke: var(--map-marker-ink); stroke-opacity: 0.95; fill: none; }
+/* The basemap's own footpaths are toned down so the drawn walkways and the route stand out. */
+.leaflet-tile-pane { filter: saturate(0.55); }
+/* Pin sizes by zoom level: dots when far, small circles in between, full pins when near. A selected pin keeps its full size. */
+[data-zoom-tier="far"] .campus-marker:not(.is-selected) .map-pin { width: 18px; height: 18px; border-width: 2px; font-size: 0; }
+[data-zoom-tier="far"] .campus-marker:not(.is-selected) .map-pin.is-small { width: 10px; height: 10px; border-width: 1.5px; }
+[data-zoom-tier="mid"] .campus-marker:not(.is-selected) .map-pin { width: 34px; height: 34px; border-width: 2px; font-size: 11px; }
+[data-zoom-tier="mid"] .campus-marker:not(.is-selected) .map-pin.is-small { width: 14px; height: 14px; font-size: 0; }
+[data-zoom-tier="far"] .spot-marker:not(.is-selected) .spot-pin { width: 22px; height: 22px; border-width: 1.5px; }
+[data-zoom-tier="far"] .spot-marker:not(.is-selected) .spot-pin svg { width: 12px; }
+[data-zoom-tier="mid"] .spot-marker:not(.is-selected) .spot-pin { width: 30px; height: 30px; }
+[data-zoom-tier="mid"] .spot-marker:not(.is-selected) .spot-pin svg { width: 15px; }

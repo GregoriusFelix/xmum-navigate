@@ -81,7 +81,13 @@ export default function CampusMap({ campus, selected, route, position, accuracy,
       tiles.addTo(map);
 
       const tokens = getComputedStyle(document.documentElement);
-      // Open paths are already on the OpenStreetMap tiles; only closures need drawing.
+      // The campus walkways come from the student's GPS-recorded dataset and are drawn over the basemap, because
+      // the footpaths printed on the OpenStreetMap tiles are incomplete and sometimes in the wrong place.
+      const walkways = campus.paths.features.filter(feature => feature.properties.type === 'walkway' && !feature.properties.is_closed)
+        .map(feature => feature.geometry.coordinates.map(([lng, lat]) => [lat, lng]));
+      L.polyline(walkways, { className: 'walkway-casing', weight: 7, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(map);
+      L.polyline(walkways, { className: 'walkway-line', weight: 3.5, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(map);
+      // Closed paths are marked with a dashed line.
       campus.paths.features.filter(feature => feature.properties.is_closed).forEach(feature => {
         const line = feature.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
         L.polyline(line, { color: tokens.getPropertyValue('--map-route').trim(), weight: 5, dashArray: '2 10', lineCap: 'round', interactive: false }).addTo(map);
@@ -184,8 +190,8 @@ export default function CampusMap({ campus, selected, route, position, accuracy,
     fitted.current = route.key || null;
     fit(route.points);
   }, [route]);
-  // Dorm pins crowd together when zoomed out, so they appear from zoom 17 (a selected one always shows).
-  useEffect(() => { element.current?.classList.toggle('hide-small-pins', zoom < 17); }, [zoom]);
+  // Pins shrink as the map zooms out, like common map apps: small dots when far, labelled circles when near.
+  useEffect(() => { if (element.current) element.current.dataset.zoomTier = zoom < 15.75 ? 'far' : zoom < 17 ? 'mid' : 'near'; }, [zoom]);
 
   const enabled = status === 'ready' || status === 'tiles-error';
   return <div className="map-stage" id="campus-map" role="region" aria-label="Campus map">
